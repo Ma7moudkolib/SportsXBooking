@@ -1,9 +1,12 @@
 ﻿using Application.Mapping;
 using Application.ServiceInterfaces;
 using Domain.Entities;
+using Domain.ServicesInerface;
 using Infrastructure.DatabaseContext;
+using Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Presentation.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -24,6 +27,12 @@ builder.Services.AddAuthentication();
 builder.Services.ConfigureJWT(builder.Configuration);
 builder.Services.ConfigureFileStorageService();
 builder.Services.AddControllers();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddMemoryCache();
+builder.Services.AddMemoryCache();
+builder.Services.ConfigureValidation();
+builder.Services.ConfigurePayPalGateway();
+
 
 var app = builder.Build();
 var logger = app.Services.GetRequiredService<ILoggerManager>();

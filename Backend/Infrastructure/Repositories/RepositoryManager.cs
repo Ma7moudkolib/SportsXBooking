@@ -1,11 +1,13 @@
 ﻿using Domain.RepositoryInterfaces;
 using Infrastructure.DatabaseContext;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace Infrastructure.Repositories
 {
     public sealed class RepositoryManager : IRepositoryManager
     {
         private readonly RepositoryContext _repositoryContext;
+        private IDbContextTransaction? _tx;
         private readonly Lazy<IUserRepository> _userRepository;
         private readonly Lazy<IPlaygroundRepository> _playgroundRepository;
         private readonly Lazy<IBookingRepository> _bookingRepository;
@@ -30,6 +32,26 @@ namespace Infrastructure.Repositories
 
         public IReviewRepository Review => _reviewRepository.Value;
 
-        public Task SaveAsync()=> _repositoryContext.SaveChangesAsync();
+        public Task<int> SaveChangesAsync(CancellationToken ct = default) => _repositoryContext.SaveChangesAsync(ct);
+
+        public async Task BeginTransactionAsync(CancellationToken ct = default)
+            => _tx ??= await _repositoryContext.Database.BeginTransactionAsync(ct);
+
+        public async Task CommitAsync(CancellationToken ct = default)
+        {
+            await _repositoryContext.SaveChangesAsync(ct);
+            if (_tx is not null) { await _tx.CommitAsync(ct); await _tx.DisposeAsync(); _tx = null; }
+        }
+
+        public async Task RollbackAsync(CancellationToken ct = default)
+        {
+            if (_tx is not null) { await _tx.RollbackAsync(ct); await _tx.DisposeAsync(); _tx = null; }
+        }
+
+        public async ValueTask DisposeAsync()
+        {
+            if (_tx is not null) await _tx.DisposeAsync();
+            await _repositoryContext.DisposeAsync();
+        }
     }
 }

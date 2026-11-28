@@ -2,36 +2,37 @@
 using Application.ServiceInterfaces;
 using AutoMapper;
 using Domain.Entities;
-using Domain.RepositoryInterfaces;
+using Domain.ServicesInerface;
 using Infrastructure.Repositories;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 
 namespace Application.Services
 {
     public class ServiceManager : IServiceManager
     {
-        private readonly IRepositoryManager _repositoryManager;
-        private readonly IMapper _mapper;
-        private readonly UserManager<User> _userManager;
         private readonly Lazy<IUserService> _userService;
         private readonly Lazy<IPlaygroundService> _playgroundService;
         private readonly Lazy<IBookingService> _bookingService;
         private readonly Lazy<IReviewService> _reviewService;
         private readonly Lazy<IPaymentService> _paymentService;
         private readonly Lazy<IAuthenticationService> _authenticationService;
+        private readonly Lazy<ICurrentUserService> _currentUserService;
 
-        public ServiceManager(IRepositoryManager repositoryManager,UserManager<User> userManager , IMapper mapper,ILoggerManager logger,IFileStorage fileStorage ,IConfiguration configuration )
+        public ServiceManager(IRepositoryManager repositoryManager,UserManager<User> userManager
+            , IMapper mapper,ILoggerManager logger,IFileStorage fileStorage 
+            ,IConfiguration configuration,IHttpContextAccessor httpContextAccessor,IPaymentGateway paymentGateway,IMemoryCache cache)
         {
-            _mapper = mapper;
-            _repositoryManager = repositoryManager;
-            _userManager = userManager;
-            _userService = new Lazy<IUserService>(() => new UserService(_repositoryManager, _mapper));
-            _playgroundService = new Lazy<IPlaygroundService>(() => new PlaygroundService(_repositoryManager, _mapper,fileStorage));
-            _bookingService = new Lazy<IBookingService>(() => new BookingService(_repositoryManager, _mapper));
-            _reviewService = new Lazy<IReviewService>(() => new ReviewService(_repositoryManager, _mapper));
-            _paymentService = new Lazy<IPaymentService>(() => new PaymentService(_repositoryManager, _mapper));
-            _authenticationService = new Lazy<IAuthenticationService>(() => new AuthenticationService(_repositoryManager, _userManager, logger, _mapper,configuration));
+            _currentUserService = new Lazy<ICurrentUserService>(() => new CurrentUserService(httpContextAccessor));
+            _userService = new Lazy<IUserService>(() => new UserService(repositoryManager, mapper));
+            _playgroundService = new Lazy<IPlaygroundService>(() => new PlaygroundService(repositoryManager, mapper,fileStorage));
+            _bookingService = new Lazy<IBookingService>(() => new BookingService(repositoryManager, CurrentUser, mapper));
+            _reviewService = new Lazy<IReviewService>(() => new ReviewService(repositoryManager, CurrentUser, mapper));
+            _paymentService = new Lazy<IPaymentService>(() => new PaymentService(repositoryManager,paymentGateway,cache ,mapper));
+            _authenticationService = new Lazy<IAuthenticationService>(() => new AuthenticationService(repositoryManager, userManager, logger, mapper,configuration));
+            
 
         }
         public IUserService User => _userService.Value;
@@ -44,5 +45,6 @@ namespace Application.Services
 
         public IPaymentService Payment => _paymentService.Value;
         public IAuthenticationService Authentication => _authenticationService.Value;
+        public ICurrentUserService CurrentUser => _currentUserService.Value;
     }
 }

@@ -24,7 +24,7 @@ namespace Application.Mapping
 
             // BOOKING
             CreateMap<Booking, GetBookingDto>();
-            CreateMap<CreateBooking, Booking>();
+            CreateMap<CreatePlaygroundBookingDto, Booking>();
             CreateMap<Booking, GetOwnerBookingDto>()
                 .ForMember(dest => dest.CustomerName, opt => opt.MapFrom(src => src.Player != null ? $"{src.Player.FirstName} {src.Player.LastName}" : ""))
                 .ForMember(dest => dest.CustomerEmail, opt => opt.MapFrom(src => src.Player != null ? src.Player.Email : ""))

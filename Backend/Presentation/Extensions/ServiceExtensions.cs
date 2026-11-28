@@ -1,7 +1,10 @@
-﻿using Application.LoggerService;
+﻿using Application.DataTransferObjects.Booking;
+using Application.LoggerService;
 using Application.ServiceInterfaces;
 using Application.Services;
-using Domain.RepositoryInterfaces;
+using Application.Validations;
+using Domain.ServicesInerface;
+using FluentValidation;
 using Infrastructure.DatabaseContext;
 using Infrastructure.Repositories;
 using Infrastructure.Services;
@@ -39,7 +42,7 @@ namespace Presentation.Extensions
         public static void ConfigureSqlContext(this IServiceCollection services, IConfiguration configuration) =>
            services.AddDbContext<RepositoryContext>(opts => opts.UseSqlServer(configuration.GetConnectionString("sqlConnection")));
         public static void ConfigureFileStorageService(this IServiceCollection services) =>
-            services.AddScoped<IFileStorage, FileStorageService>();
+            services.AddSingleton<IFileStorage, CloudinaryStorageService>();
         public static void ConfigureJWT(this IServiceCollection services, IConfiguration configuration)
         {
             var jwtSettings = configuration.GetSection("JwtSettings");
@@ -63,5 +66,13 @@ namespace Presentation.Extensions
                 };
             });
         }
+
+        public static void ConfigureValidation(this IServiceCollection services)=>
+            services.AddScoped<IValidator<CreatePlaygroundBookingDto>, CreatePlaygroundBookingDtoValidator>();
+
+        public static void ConfigurePayPalGateway(this IServiceCollection services)=> 
+          services.AddHttpClient<IPaymentGateway, PayPalGateway>();
+        
+
     }
 }

@@ -8,6 +8,13 @@ namespace Infrastructure.Configuration
     {
         public void Configure(EntityTypeBuilder<Playground> builder)
         {
+            builder.Property(e => e.PricePerHour).HasPrecision(10, 2);
+
+            builder.HasOne(p => p.Owner)
+                .WithMany(u => u.Playgrounds)
+                .HasForeignKey(p => p.OwnerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasData(
                 new Playground
                 {

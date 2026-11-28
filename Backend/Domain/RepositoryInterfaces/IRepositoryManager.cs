@@ -8,6 +8,9 @@ namespace Infrastructure.Repositories
         IBookingRepository Booking{ get; }
         IPaymentRepository Payment { get; }
         IReviewRepository Review{ get; }
-        Task SaveAsync();
+        Task<int> SaveChangesAsync(CancellationToken ct = default);
+        Task BeginTransactionAsync(CancellationToken ct = default);
+        Task CommitAsync(CancellationToken ct = default);
+        Task RollbackAsync(CancellationToken ct = default);
     }
 }
