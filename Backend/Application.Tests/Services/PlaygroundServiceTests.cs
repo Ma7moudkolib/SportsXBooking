@@ -5,6 +5,7 @@ using AutoMapper;
 using Domain.Entities;
 using Domain.Exceptions;
 using Domain.RepositoryInterfaces;
+using Domain.ServicesInerface;
 using Infrastructure.Repositories;
 using Moq;
 using Xunit;
@@ -282,47 +283,47 @@ namespace Application.Tests.Services
 
         #region SearchForPlaygroundAsync Tests
 
-        [Fact]
-        public async Task SearchForPlaygroundAsync_WithValidParameters_ShouldReturnPlaygrounds()
-        {
-            // Arrange
-            string sportType = "Football";
-            string city = "Cairo";
-            var playgrounds = _fixture.CreateMany<Playground>(2).ToList();
-            var playgroundDtos = _fixture.CreateMany<GetPlaygroundDto>(2);
+        //[Fact]
+        //public async Task SearchForPlaygroundAsync_WithValidParameters_ShouldReturnPlaygrounds()
+        //{
+        //    // Arrange
+        //    string sportType = "Football";
+        //    string city = "Cairo";
+        //    var playgrounds = _fixture.CreateMany<Playground>(2).ToList();
+        //    var playgroundDtos = _fixture.CreateMany<GetPlaygroundDto>(2);
 
-            _repositoryManagerMock.Setup(r => r.Playground.SearchAsync(sportType, city, false))
-                .ReturnsAsync(playgrounds);
+        //    _repositoryManagerMock.Setup(r => r.Playground.SearchAsync(sportType, city, false))
+        //        .ReturnsAsync(playgrounds);
 
-            _mapperMock.Setup(m => m.Map<IEnumerable<GetPlaygroundDto>>(playgrounds))
-                .Returns(playgroundDtos);
+        //    _mapperMock.Setup(m => m.Map<IEnumerable<GetPlaygroundDto>>(playgrounds))
+        //        .Returns(playgroundDtos);
 
-            // Act
-            var result = await _sut.SearchForPlaygroundAsync(sportType, city, false);
+        //    // Act
+        //    var result = await _sut.SearchForPlaygroundAsync(sportType, city, false);
 
-            // Assert
-            Assert.NotNull(result);
-            Assert.Equal(2, result.Count());
-        }
+        //    // Assert
+        //    Assert.NotNull(result);
+        //    Assert.Equal(2, result.Count());
+        //}
 
-        [Fact]
-        public async Task SearchForPlaygroundAsync_WithNoMatches_ShouldReturnEmptyList()
-        {
-            // Arrange
-            string sportType = "Football";
-            string city = "NonExistentCity";
-            var playgrounds = new List<Playground>();
+        //[Fact]
+        //public async Task SearchForPlaygroundAsync_WithNoMatches_ShouldReturnEmptyList()
+        //{
+        //    // Arrange
+        //    string sportType = "Football";
+        //    string city = "NonExistentCity";
+        //    var playgrounds = new List<Playground>();
 
-            _repositoryManagerMock.Setup(r => r.Playground.SearchAsync(sportType, city, false))
-                .ReturnsAsync(playgrounds);
+        //    _repositoryManagerMock.Setup(r => r.Playground.SearchAsync(sportType, city, false))
+        //        .ReturnsAsync(playgrounds);
 
-            // Act
-            var result = await _sut.SearchForPlaygroundAsync(sportType, city, false);
+        //    // Act
+        //    var result = await _sut.SearchForPlaygroundAsync(sportType, city, false);
 
-            // Assert
-            Assert.NotNull(result);
-            Assert.Empty(result);
-        }
+        //    // Assert
+        //    Assert.NotNull(result);
+        //    Assert.Empty(result);
+        //}
 
         #endregion
 

@@ -4,6 +4,7 @@ namespace Application.DataTransferObjects.Playground
 {
     public class UpdatePlaygroundDto
     {
+        public int PlaygroundId { get; set; }
         public string Name { get; set; }
       
         public string Location { get; set; }

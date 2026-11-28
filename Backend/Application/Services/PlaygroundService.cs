@@ -4,7 +4,7 @@ using Application.ServiceInterfaces;
 using AutoMapper;
 using Domain.Entities;
 using Domain.Exceptions;
-using Domain.RepositoryInterfaces;
+using Domain.ServicesInerface;
 using Infrastructure.Repositories;
 
 namespace Application.Services
@@ -23,11 +23,11 @@ namespace Application.Services
 
         public async Task<ServiceResponse> CreatePlaygroundAsync(CreatePlaygroundDto createPlayground)
         {
-            var imageUrl = await _fileStorage.SaveFileAsync(createPlayground.Image, "playgroundImages");
+            var imageUrl = await _fileStorage.SaveFileAsync(createPlayground.Image, "playgrounds");
             var playgroundEntity = _mapper.Map<Playground>(createPlayground);
             playgroundEntity.ImageUrl = imageUrl;
             _repositoryManager.Playground.CreatePlayground(playgroundEntity);
-          await  _repositoryManager.SaveAsync();
+            await _repositoryManager.SaveChangesAsync();
           
             return new ServiceResponse(true, "Playground created successfully");
         }
@@ -40,11 +40,11 @@ namespace Application.Services
 
             var imageUrl = playground.ImageUrl;
             _repositoryManager.Playground.DeletePlayground(playground);
-            await _repositoryManager.SaveAsync();
+            await _repositoryManager.SaveChangesAsync();
 
             if (!string.IsNullOrEmpty(imageUrl))
             {
-                _fileStorage.DeleteFile(imageUrl);
+               await _fileStorage.DeleteFileAsync(imageUrl);
             }
             return new ServiceResponse(true, "Playground deleted successfully");
         }
@@ -74,22 +74,26 @@ namespace Application.Services
             return playgroundsDto;
         }
 
-        public async Task<IEnumerable<GetPlaygroundDto>> SearchForPlaygroundAsync(string sportType, string city, bool trackChanges)
-        {
-            var playgrounds = await _repositoryManager.Playground.SearchAsync(sportType, city, trackChanges);
-            if (!playgrounds.Any())
-                return new List<GetPlaygroundDto>();
-            var playgroundsDto = _mapper.Map<IEnumerable<GetPlaygroundDto>>(playgrounds);
-            return playgroundsDto;
-        }
+        #region SearchForPlaygroundAsync
+        //public async Task<IEnumerable<GetPlaygroundDto>> SearchForPlaygroundAsync(string sportType, string city, bool trackChanges)
+        //{
+        //    var playgrounds = await _repositoryManager.Playground.SearchAsync(sportType, city, trackChanges);
+        //    if (!playgrounds.Any())
+        //        return new List<GetPlaygroundDto>();
+        //    var playgroundsDto = _mapper.Map<IEnumerable<GetPlaygroundDto>>(playgrounds);
+        //    return playgroundsDto;
+        //}
 
-        public async Task<ServiceResponse> UpdatePlaygroundAsync(int id, UpdatePlaygroundDto updatePlayground , bool trackChanges)
+        #endregion
+
+        public async Task<ServiceResponse> UpdatePlaygroundAsync(UpdatePlaygroundDto updatePlayground , bool trackChanges)
         {
-           var playgroundEntity = await _repositoryManager.Playground.GetPlaygroundByIdAsync(id, trackChanges);
+           var playgroundEntity = await _repositoryManager.Playground.GetPlaygroundByIdAsync(updatePlayground.PlaygroundId, trackChanges);
             if (playgroundEntity is null)
-               return new ServiceResponse(false, $"Playground with id {id} not found.");
+               return new ServiceResponse(false, $"Playground with id {updatePlayground.PlaygroundId} not found.");
+
             _mapper.Map(updatePlayground, playgroundEntity);
-            await _repositoryManager.SaveAsync();
+            await _repositoryManager.SaveChangesAsync();
             return new ServiceResponse(true, "Playground updated successfully");
         }
     }
