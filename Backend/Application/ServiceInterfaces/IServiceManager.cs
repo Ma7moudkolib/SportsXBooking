@@ -8,6 +8,7 @@
         IReviewService Review { get; }
         IPaymentService Payment { get; }
         IAuthenticationService Authentication { get; }
+        ICurrentUserService CurrentUser { get; }
 
     }
 }

@@ -8,6 +8,13 @@ namespace Infrastructure.Configuration
     {
         public void Configure(EntityTypeBuilder<User> builder)
         {
+            builder.HasIndex(e => e.Email).IsUnique();
+            builder.Property(e => e.Role).HasDefaultValue("Player");
+            builder.Property(e => e.FirstName).IsRequired().HasMaxLength(50);
+            builder.Property(e => e.LastName).IsRequired().HasMaxLength(50);
+            builder.Property(e => e.PhoneNumber).HasColumnName("Phone")
+            .HasMaxLength(15);
+
             builder.HasData(
                 new User
                 {

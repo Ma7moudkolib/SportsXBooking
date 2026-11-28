@@ -65,7 +65,7 @@ namespace Application.Services
                 throw new Exception($"Failed to assign role {user.Role} to user {user.Email}. Errors: " +
                     $"{string.Join(", ", roleResult.Errors.Select(e => e.Description))}");
 
-            await _repositoryManager.SaveAsync();
+            await _repositoryManager.SaveChangesAsync();
 
             _loggerManager.LogInfo($"User with email {user.Email} registered successfully.");
             return new ServiceResponse(true, "User registered successfully.");
