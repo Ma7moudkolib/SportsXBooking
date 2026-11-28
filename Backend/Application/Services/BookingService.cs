@@ -14,10 +14,12 @@ namespace Application.Services
     {
         private readonly IRepositoryManager _repositoryManager;
         private readonly IMapper _mapper;
-        public BookingService(IRepositoryManager repositoryManager, IMapper mapper)
+        private readonly ICurrentUserService _currentUser;
+        public BookingService(IRepositoryManager repositoryManager,ICurrentUserService currentUser ,IMapper mapper)
         {
             _mapper = mapper;
             _repositoryManager = repositoryManager;
+            _currentUser = currentUser;
         }
 
         public async Task<ServiceResponse> CancelBookingAsync(int id,bool trackChanges)
@@ -27,29 +29,38 @@ namespace Application.Services
                 return new ServiceResponse(false, $"Booking with id: {id} not found");
             booking.Status = "Cancelled";
             booking.UpdatedAt = DateTime.UtcNow;
-            await _repositoryManager.SaveAsync();
+            await _repositoryManager.SaveChangesAsync();
             return new ServiceResponse(true, "Booking cancelled successfully");
         }
 
-        public async Task<ServiceResponse> CreateBookingAsync(CreateBooking createBooking)
+        public async Task<ServiceResponse> CreateBookingAsync(CreatePlaygroundBookingDto createBooking)
         {
-            if(createBooking.EndTime <= createBooking.StartTime)
-                throw new Exception("End time must be after start time");
+            var playground = await _repositoryManager.Playground.GetPlaygroundByIdAsync(createBooking.PlaygroundId, trackChanges: false);
+            if (playground is null)
+                throw new NotFoundException($"Playground with id {createBooking.PlaygroundId} not found.");
+
             var isAvailable = await _repositoryManager.Booking.IsTimeSlotAvailable(createBooking.PlaygroundId,
                 createBooking.BookingDate, createBooking.StartTime, createBooking.EndTime);
             if (!isAvailable)
                 throw new Exception("The selected time slot is not available for booking.");
 
-            var playground = await _repositoryManager.Playground.GetPlaygroundByIdAsync(createBooking.PlaygroundId, trackChanges: false);
-            if (playground is null)
-                throw new NotFoundException($"Playground with id {createBooking.PlaygroundId} not found.");
-
             var duration = createBooking.EndTime - createBooking.StartTime;
-            var bookingEntity = _mapper.Map<Booking>(createBooking);
-            bookingEntity.TotalPrice = (decimal)duration.TotalHours * playground.PricePerHour;
 
-            _repositoryManager.Booking.CreateBooking(bookingEntity);
-            await _repositoryManager.SaveAsync();
+            var booking = new Booking
+            {
+                PlayerId = _currentUser.GetRequiredUserId(),
+                PlaygroundId = createBooking.PlaygroundId,
+                BookingDate = createBooking.BookingDate,
+                StartTime = createBooking.StartTime,
+                EndTime = createBooking.EndTime,
+                TotalPrice = (decimal)duration.TotalHours * playground.PricePerHour,
+                Status = "Pending",
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+
+            _repositoryManager.Booking.CreateBooking(booking);
+            await _repositoryManager.SaveChangesAsync();
             return new ServiceResponse(true, $"Booking created successfully from {createBooking.StartTime} to {createBooking.EndTime}");
         }
 
@@ -60,44 +71,57 @@ namespace Application.Services
            return bookingsDto;
         }
 
-        public async Task<GetBookingDto> GetBookingByIdAsync(int id, bool trackChanges)
+        public async Task<GetBookingDto> GetBookingByIdAsync(int bookingId, bool trackChanges)
         {
-           var booking = await _repositoryManager.Booking.GetBookingByIdAsync(id, trackChanges);
+           var booking = await _repositoryManager.Booking.GetBookingByIdAsync(bookingId, trackChanges);
            if(booking is null)
-               throw new NotFoundException($"Booking with id: {id} not found");
+               throw new NotFoundException($"Booking with id: {bookingId} not found");
 
            var bookingDto = _mapper.Map<GetBookingDto>(booking);
            return bookingDto;
         }
 
-        public async Task<IEnumerable<GetOwnerBookingDto>> GetOwnerBookingsAsync(int ownerId, OwnerBookingQueryParams filters, bool trackChanges)
+        public async Task<IEnumerable<GetOwnerBookingDto>> GetBookings(bool trackChanges)
         {
-            var bookings = await _repositoryManager.Booking.GetBookingsByOwnerAsync(ownerId, trackChanges);
-
-            if (filters.PlaygroundId.HasValue)
-                bookings = bookings.Where(b => b.PlaygroundId == filters.PlaygroundId.Value);
-
-            if (!string.IsNullOrEmpty(filters.Status))
-                bookings = bookings.Where(b => b.Status == filters.Status);
-
-            if (filters.Date.HasValue)
-                bookings = bookings.Where(b => b.BookingDate.Date == filters.Date.Value.Date);
-
-            return _mapper.Map<IEnumerable<GetOwnerBookingDto>>(bookings);
+            var owner = _currentUser.GetRequiredUserId();
+            var bookings = await _repositoryManager.Booking.GetBookingsByOwnerAsync(owner, trackChanges);
+            var bookingList = new List<GetOwnerBookingDto>();
+            foreach (var booking in bookings)
+            {
+                var bookingDto = new GetOwnerBookingDto
+                {
+                    BookingId = booking.BookingId,
+                    PlayerId = booking.PlayerId,
+                    CustomerName = booking.Player.FirstName ,
+                    CustomerEmail = booking.Player.Email!,
+                    PlaygroundId = booking.PlaygroundId,
+                    PlaygroundName = booking.Playground.Name,
+                    BookingDate = booking.BookingDate,
+                    StartTime = booking.StartTime,
+                    EndTime = booking.EndTime,
+                    TotalPrice = booking.TotalPrice,
+                    Status = booking.Status,
+                    CreatedAt = booking.CreatedAt
+                };
+                bookingList.Add(bookingDto);
+            }
+            return bookingList;
         }
 
-        public async Task<GetOwnerBookingDto?> GetOwnerBookingDetailsAsync(int ownerId, int bookingId, bool trackChanges)
+        public async Task<GetOwnerBookingDto?> GetOwnerBookingDetailsAsync(int bookingId, bool trackChanges)
         {
-            var booking = await _repositoryManager.Booking.GetBookingByOwnerAsync(ownerId, bookingId, trackChanges);
+            var owner = _currentUser.GetRequiredUserId();
+            var booking = await _repositoryManager.Booking.GetBookingByOwnerAsync(owner, bookingId, trackChanges);
             if (booking is null)
                 return null;
 
             return _mapper.Map<GetOwnerBookingDto>(booking);
         }
 
-        public async Task<ServiceResponse> ConfirmBookingAsync(int ownerId, int bookingId)
+        public async Task<ServiceResponse> ConfirmBookingAsync(int bookingId)
         {
-            var booking = await _repositoryManager.Booking.GetBookingByOwnerAsync(ownerId, bookingId, trackChanges: true);
+            var owner = _currentUser.GetRequiredUserId();
+            var booking = await _repositoryManager.Booking.GetBookingByOwnerAsync(owner, bookingId, trackChanges: true);
             if (booking is null)
                 return new ServiceResponse(false, "Booking not found or you do not own the associated playground.");
 
@@ -106,12 +130,14 @@ namespace Application.Services
 
             booking.Status = "Confirmed";
             booking.UpdatedAt = DateTime.UtcNow;
-            await _repositoryManager.SaveAsync();
+            await _repositoryManager.SaveChangesAsync();
             return new ServiceResponse(true, "Booking confirmed successfully.");
         }
 
-        public async Task<OwnerPlaygroundAnalyticsDto> GetOwnerAnalyticsAsync(int ownerId)
+        // I have to change this method
+        public async Task<OwnerPlaygroundAnalyticsDto> GetBookingAnalyticsByOwnerIdAsync()
         {
+            var ownerId = _currentUser.GetRequiredUserId();
             var statusCounts = await _repositoryManager.Booking.GetBookingStatusCountsByOwnerAsync(ownerId);
             var totalBookings = statusCounts.Values.Sum();
             var confirmedBookings = statusCounts.GetValueOrDefault("Confirmed", 0);
@@ -159,6 +185,32 @@ namespace Application.Services
                 PlaygroundStats = playgroundStats,
                 BookingsByMonth = bookingsByMonth
             };
+        }
+
+        public async Task<IEnumerable<GetBookingDto>> GetBookingsByPlayer()
+        {
+           var playerId = _currentUser.GetRequiredUserId();
+            var bookings = await _repositoryManager.Booking.GetBookingsByPlayerId(playerId);
+            if(bookings is null)
+                throw new NotFoundException($"No bookings found for player with id: {playerId}");
+            var bookingList = new List<GetBookingDto>();
+            foreach (var booking in bookings)
+            {
+                var bookingDto = new GetBookingDto
+                {
+                    BookingId = booking.BookingId,
+                    PlayerId = booking.PlayerId,
+                    PlaygroundId = booking.PlaygroundId,
+                    BookingDate = booking.BookingDate,
+                    StartTime = booking.StartTime,
+                    EndTime = booking.EndTime,
+                    TotalPrice = booking.TotalPrice,
+                    Status = booking.Status,
+                };
+                bookingList.Add(bookingDto);
+            }
+            return bookingList;
+
         }
     }
 }

@@ -8,6 +8,18 @@ namespace Infrastructure.Configuration
     {
         public void Configure(EntityTypeBuilder<Booking> builder)
         {
+            builder.Property(e => e.TotalPrice).HasPrecision(10, 2);
+
+            builder.HasOne(b => b.Player)
+                .WithMany(u => u.Bookings)
+                .HasForeignKey(b => b.PlayerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(b => b.Playground)
+                .WithMany(p => p.Bookings)
+                .HasForeignKey(b => b.PlaygroundId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasData(
                 new Booking
                 {

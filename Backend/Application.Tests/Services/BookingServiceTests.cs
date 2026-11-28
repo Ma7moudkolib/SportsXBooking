@@ -86,7 +86,7 @@ namespace Application.Tests.Services
         public async Task CreateBookingAsync_WithValidData_ShouldCreateBooking()
         {
             // Arrange
-            var createBooking = new CreateBooking
+            var createBooking = new CreatePlaygroundBookingDto
             {
                 PlaygroundId = 1,
                 BookingDate = DateTime.Now.AddDays(1).Date,
@@ -125,7 +125,7 @@ namespace Application.Tests.Services
         public async Task CreateBookingAsync_WithEndTimeBeforeStartTime_ShouldThrowException()
         {
             // Arrange
-            var createBooking = new CreateBooking
+            var createBooking = new CreatePlaygroundBookingDto
             {
                 PlaygroundId = 1,
                 BookingDate = DateTime.Now.AddDays(1).Date,
@@ -141,7 +141,7 @@ namespace Application.Tests.Services
         public async Task CreateBookingAsync_WithUnavailableTimeSlot_ShouldThrowException()
         {
             // Arrange
-            var createBooking = new CreateBooking
+            var createBooking = new CreatePlaygroundBookingDto
             {
                 PlaygroundId = 1,
                 BookingDate = DateTime.Now.AddDays(1).Date,

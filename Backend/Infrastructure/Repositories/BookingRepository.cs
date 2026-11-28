@@ -136,5 +136,14 @@ namespace Infrastructure.Repositories
 
             return result;
         }
+
+        public async Task<IEnumerable<Booking>> GetBookingsByPlayerId(int playerId)
+        {
+            return await RepositoryContext.Bookings
+                .Where(b => b.PlayerId == playerId)
+                .Include(b => b.Playground)
+                .OrderByDescending(b => b.CreatedAt)
+                .ToListAsync();
+        }
     }
 }

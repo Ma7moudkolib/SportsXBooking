@@ -2,6 +2,7 @@
 using Application.DataTransferObjects.Booking;
 using Application.ServiceInterfaces;
 using Domain.ErrorModel;
+using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -13,79 +14,110 @@ namespace Presentation.Controllers
     public class BookingsController : ControllerBase
     {
         private readonly IServiceManager _serviceManager;
-        public BookingsController(IServiceManager serviceManager)
+        private readonly IValidator<CreatePlaygroundBookingDto> _createBookingValidator;
+        public BookingsController(IServiceManager serviceManager , IValidator<CreatePlaygroundBookingDto> validator)
         {
             _serviceManager = serviceManager;
+            _createBookingValidator = validator;
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetAllBooking()
         {
             var bookings = await _serviceManager.Booking.GetAllBookingAsync(trackChanges: false);
             return Ok(bookings);
         }
 
-        [HttpGet("{id}", Name = "GetBookingById")]
+        [HttpGet("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetBookingById(int id)
         {
             var booking = await _serviceManager.Booking.GetBookingByIdAsync(id, trackChanges: false);
             return Ok(booking);
         }
         [HttpPost]
-        public async Task<IActionResult> CreateBooking([FromBody] CreateBooking createBooking)
+        [Authorize(Roles = "Player,Owenr,Admin")]
+        public async Task<IActionResult> CreateBooking([FromBody] CreatePlaygroundBookingDto createBooking)
         {
+            var validationResult = await _createBookingValidator.ValidateAsync(createBooking);
+            if (!validationResult.IsValid)
+            {
+                var errors = validationResult.Errors.Select(e => e.ErrorMessage).ToList();
+                return BadRequest(new ErrorDetails { StatusCode = 400, Message = string.Join("; ", errors) });
+            }
+
             var booking = await _serviceManager.Booking.CreateBookingAsync(createBooking);
-            return Ok(booking);
+            if(!booking.Success)
+                return BadRequest(new ErrorDetails { StatusCode = 400, Message = booking.Message });
+            return Created($"api/booking", booking);
         }
-        [HttpPut("cancel/{id}")]
-        public async Task<IActionResult> CancelBooking(int id)
+        [HttpPut("{bookingId}/cancel")]
+        public async Task<IActionResult> CancelBooking(int bookingId)
         {
-            var result = await _serviceManager.Booking.CancelBookingAsync(id, trackChanges: true);
-            return Ok(result);
+            var result = await _serviceManager.Booking.CancelBookingAsync(bookingId, trackChanges: true);
+            if (!result.Success)
+                return BadRequest(new ErrorDetails { StatusCode = 400, Message = result.Message });
+            return NoContent();
         }
 
-        [HttpGet("owner/analytics")]
+        [HttpGet("owenr/analytics")]
         [Authorize(Roles = "Owner,Admin")]
         public async Task<IActionResult> GetOwnerAnalytics()
         {
-            var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            var analytics = await _serviceManager.Booking.GetOwnerAnalyticsAsync(ownerId);
+           // var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var analytics = await _serviceManager.Booking.GetBookingAnalyticsByOwnerIdAsync();
             return Ok(analytics);
         }
 
         [HttpGet("owner")]
         [Authorize(Roles = "Owner,Admin")]
-        public async Task<IActionResult> GetOwnerBookings([FromQuery] int? playgroundId, [FromQuery] string? status, [FromQuery] DateTime? date)
+        public async Task<IActionResult> GetOwnerBookings()
         {
-            var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            var filters = new OwnerBookingQueryParams
-            {
-                PlaygroundId = playgroundId,
-                Status = status,
-                Date = date
-            };
-            var bookings = await _serviceManager.Booking.GetOwnerBookingsAsync(ownerId, filters, trackChanges: false);
+            //var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            //var filters = new OwnerBookingQueryParams
+            //{
+            //    PlaygroundId = playgroundId,
+            //    Status = status,
+            //    Date = date
+            //};
+            var bookings = await _serviceManager.Booking.GetBookings(trackChanges: false);
+            if(bookings == null || !bookings.Any())
+                return NotFound(new ErrorDetails { StatusCode = 404, Message = "No bookings found for the specified owner." });
+
             return Ok(bookings);
         }
 
-        [HttpGet("owner/{id}")]
+        [HttpGet("{bookingId}/owner")]
         [Authorize(Roles = "Owner,Admin")]
-        public async Task<IActionResult> GetOwnerBookingDetails(int id)
+        public async Task<IActionResult> GetOwnerBookingDetails(int bookingId)
         {
-            var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            var booking = await _serviceManager.Booking.GetOwnerBookingDetailsAsync(ownerId, id, trackChanges: false);
+           // var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var booking = await _serviceManager.Booking.GetOwnerBookingDetailsAsync(bookingId, trackChanges: false);
             if (booking is null)
                 return NotFound(new ErrorDetails { StatusCode = 404, Message = "Booking not found." });
+
             return Ok(booking);
         }
 
-        [HttpPut("owner/confirm/{id}")]
+        [HttpPut("{bookingId}/confirm")]
         [Authorize(Roles = "Owner,Admin")]
-        public async Task<IActionResult> ConfirmBooking(int id)
+        public async Task<IActionResult> ConfirmBooking(int bookingId)
         {
-            var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            var result = await _serviceManager.Booking.ConfirmBookingAsync(ownerId, id);
-            return Ok(result);
+           // var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var result = await _serviceManager.Booking.ConfirmBookingAsync( bookingId);
+            if(!result.Success)
+                return BadRequest(new ErrorDetails { StatusCode = 400, Message = result.Message });
+            return NoContent();
+        }
+        [HttpGet("player")]
+        [Authorize(Roles = "Player,Admin")]
+        public async Task<IActionResult> GetBookingsByPlayer()
+        {
+            var bookings = await _serviceManager.Booking.GetBookingsByPlayer();
+            if (bookings == null || !bookings.Any())
+                return NotFound(new ErrorDetails { StatusCode = 404, Message = "No bookings found for the specified player." });
+            return Ok(bookings);
         }
     }
 }

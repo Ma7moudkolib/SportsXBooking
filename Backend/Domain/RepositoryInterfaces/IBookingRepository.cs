@@ -20,5 +20,6 @@ namespace Domain.RepositoryInterfaces
         Task<Dictionary<string, int>> GetBookingsByMonthAsync(int ownerId);
         Task<decimal> GetRevenueByOwnerAsync(int ownerId, bool confirmedOnly);
         Task<IEnumerable<object>> GetPlaygroundStatsByOwnerAsync(int ownerId);
+        Task<IEnumerable<Booking>> GetBookingsByPlayerId(int playerId);
     }
 }

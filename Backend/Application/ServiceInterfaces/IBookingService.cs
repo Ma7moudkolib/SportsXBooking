@@ -8,12 +8,14 @@ namespace Application.ServiceInterfaces
     {
         Task<IEnumerable<GetBookingDto>> GetAllBookingAsync(bool trackChanges);
         Task<GetBookingDto> GetBookingByIdAsync(int id, bool trackChanges);
-        Task<ServiceResponse> CreateBookingAsync(CreateBooking createBooking);
+        Task<ServiceResponse> CreateBookingAsync(CreatePlaygroundBookingDto createBooking);
         Task<ServiceResponse> CancelBookingAsync(int id,bool trackChanges);
 
-        Task<IEnumerable<GetOwnerBookingDto>> GetOwnerBookingsAsync(int ownerId, OwnerBookingQueryParams filters, bool trackChanges);
-        Task<GetOwnerBookingDto?> GetOwnerBookingDetailsAsync(int ownerId, int bookingId, bool trackChanges);
-        Task<ServiceResponse> ConfirmBookingAsync(int ownerId, int bookingId);
-        Task<OwnerPlaygroundAnalyticsDto> GetOwnerAnalyticsAsync(int ownerId);
+        Task<IEnumerable<GetOwnerBookingDto>> GetBookings(bool trackChanges);
+        Task<GetOwnerBookingDto?> GetOwnerBookingDetailsAsync(int bookingId, bool trackChanges);
+        Task<ServiceResponse> ConfirmBookingAsync(int bookingId);
+        Task<OwnerPlaygroundAnalyticsDto> GetBookingAnalyticsByOwnerIdAsync();
+        Task<IEnumerable<GetBookingDto>> GetBookingsByPlayer();
+
     }
 }
