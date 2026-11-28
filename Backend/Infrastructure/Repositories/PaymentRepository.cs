@@ -10,8 +10,11 @@ namespace Infrastructure.Repositories
         public PaymentRepository(RepositoryContext repositoryContext)
             : base(repositoryContext) { }
 
-        public async Task<Payment> GetPaymentByBookingIdAsync(int bookingId, bool trackChanges) =>
-            await FindByCondition(b=>b.BookingId == bookingId, trackChanges).SingleOrDefaultAsync()!;
+        public async Task<Payment?> GetPaymentByBookingIdAsync(int bookingId, bool trackChanges) =>
+            await FindByCondition(b=>b.BookingId == bookingId, trackChanges).SingleOrDefaultAsync();
+        public void AddAsync(Payment p, CancellationToken ct) => Create(p);
+        public Task<Payment?> GetByOrderIdAsync(string orderId, CancellationToken ct)
+            => RepositoryContext.Payments.FirstOrDefaultAsync(x => x.ProviderOrderId == orderId, ct);
     }
     
 }

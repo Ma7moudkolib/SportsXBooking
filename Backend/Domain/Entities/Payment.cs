@@ -3,30 +3,26 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain.Entities
 {
+    public enum PaymentStatus { Pending, Completed, Failed, Refunded }
+
     public class Payment
     {
-        [Key]
-        public int PaymentId { get; set; }
-
-        [Required]
+        public int Id { get; set; }
         public int BookingId { get; set; }
+        public Booking Booking { get; set; } = null!;
 
-        [Required, Column(TypeName = "decimal(10,2)")]
         public decimal Amount { get; set; }
+        public string Currency { get; set; } = "USD";
+        public string Provider { get; set; } = "PayPal";
 
-        [Required, MaxLength(30)]
-        public string PaymentMethod { get; set; } // Cash, CreditCard, Wallet...
+        public string ProviderOrderId { get; set; } = null!;
+        public string? ProviderCaptureId { get; set; }
+        public string? PayerEmail { get; set; }
 
-        [Required, MaxLength(20)]
-        public string PaymentStatus { get; set; } = "Pending"; // Pending, Paid, Failed
+        public PaymentStatus Status { get; set; } = PaymentStatus.Pending;
+        public string? RawResponse { get; set; }
 
-        [MaxLength(100)]
-        public string TransactionId { get; set; }
-
-        public DateTime TransactionDate { get; set; } = DateTime.UtcNow;
-
-        // Navigation
-        [ForeignKey("BookingId")]
-        public Booking Booking { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? PaidAt { get; set; }
     }
 }
