@@ -8,6 +8,16 @@ namespace Infrastructure.Configuration
     {
         public void Configure(EntityTypeBuilder<Review> builder)
         {
+            builder.HasOne(r => r.Player)
+                   .WithMany(u => u.Reviews)
+                   .HasForeignKey(r => r.PlayerId)
+                   .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(r => r.Playground)
+                .WithMany(p => p.Reviews)
+                .HasForeignKey(r => r.PlaygroundId)
+                .OnDelete(DeleteBehavior.Cascade);
+
             builder.HasData(
                 new Review
                 {

@@ -14,7 +14,7 @@ namespace Presentation.Controllers
         {
             _serviceManager = serviceManager;
         }
-        [HttpGet("playground/{playgroundId}")]
+        [HttpGet("playgrounds/{playgroundId}")]
         public async Task<IActionResult> GetReviewsForPlayground(int playgroundId)
         {
             var reviews = await _serviceManager.Review.GetForPlaygroundAsync(playgroundId, trackChanges: false);
@@ -22,7 +22,7 @@ namespace Presentation.Controllers
         }
         [HttpPost]
         [Authorize]
-        public async Task<IActionResult> AddReview([FromBody] ReviewDto review)
+        public async Task<IActionResult> AddReview([FromBody] CreateReviewDto review)
         {
             var createdReview = await _serviceManager.Review.AddReviewAsync(review);
             return Ok(createdReview);

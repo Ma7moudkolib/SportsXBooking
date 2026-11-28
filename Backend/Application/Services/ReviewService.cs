@@ -2,6 +2,7 @@
 using Application.DataTransferObjects.Review;
 using Application.ServiceInterfaces;
 using AutoMapper;
+using Domain.Entities;
 using Infrastructure.Repositories;
 
 namespace Application.Services
@@ -10,16 +11,31 @@ namespace Application.Services
     {
         private readonly IRepositoryManager _repositoryManager;
         private readonly IMapper _mapper;
-        public ReviewService(IRepositoryManager repositoryManager, IMapper mapper)
+        private readonly ICurrentUserService _currentUser;
+        public ReviewService(IRepositoryManager repositoryManager,ICurrentUserService currentUser ,IMapper mapper)
         {
             _mapper = mapper;
             _repositoryManager = repositoryManager;
+            _currentUser = currentUser;
         }
-        public async Task<ServiceResponse> AddReviewAsync(ReviewDto review)
+        public async Task<ServiceResponse> AddReviewAsync(CreateReviewDto review)
         {
-            var reviewEntity = _mapper.Map<Domain.Entities.Review>(review);
+            var playground = await _repositoryManager.Playground.GetPlaygroundByIdAsync(review.PlaygroundId, false);
+            if (playground == null)
+            {
+                return new ServiceResponse(false, $"Playground with id {review.PlaygroundId} not found.");
+            }
+            
+            var reviewEntity = new Review
+            {
+                PlaygroundId = review.PlaygroundId,
+                PlayerId = _currentUser.GetRequiredUserId(),
+                Rating = review.Rating,
+                Comment = review.Comment!,
+                CreatedAt = DateTime.UtcNow
+            };
             _repositoryManager.Review.AddReviewForPlayground(reviewEntity);
-            await _repositoryManager.SaveAsync();
+            await _repositoryManager.SaveChangesAsync();
            
             return new ServiceResponse(true, "Review added successfully");
         }
