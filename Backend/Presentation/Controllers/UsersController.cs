@@ -24,16 +24,16 @@ namespace Presentation.Controllers
         }
         [HttpDelete("{id}")]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> DeleteUser(int id)
+        public async Task<IActionResult> DeleteUser(string UserId)
         {
-            var result = await _serviceManager.User.DeleteUserAsync(id, trackChanges: false);
+            var result = await _serviceManager.User.DeleteUserAsync(UserId, trackChanges: false);
             return Ok(result);
         }
         [HttpPut("{id}")]
         [Authorize]
-        public async Task<IActionResult> UpdateUser(int id, [FromBody] UpdateUserDto updateUser)
+        public async Task<IActionResult> UpdateUser(string UserId, [FromBody] UpdateUserDto updateUser)
         {
-            var result = await _serviceManager.User.UpdateUserAsync(id, updateUser, true);
+            var result = await _serviceManager.User.UpdateUserAsync(UserId, updateUser, true);
             return Ok(result);
         }
 
