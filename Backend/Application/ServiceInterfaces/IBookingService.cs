@@ -6,16 +6,17 @@ namespace Application.ServiceInterfaces
 {
     public interface IBookingService
     {
-        Task<IEnumerable<GetBookingDto>> GetAllBookingAsync(bool trackChanges);
-        Task<GetBookingDto> GetBookingByIdAsync(int id, bool trackChanges);
-        Task<ServiceResponse> CreateBookingAsync(CreatePlaygroundBookingDto createBooking);
+        Task<IEnumerable<BookingResponse>> GetAllBookingAsync(bool trackChanges);
+        Task<BookingResponse> GetBookingByIdAsync(int id, bool trackChanges);
+        Task<ServiceResponse> CreateBookingAsync(CreateBookingRequest createBooking);
         Task<ServiceResponse> CancelBookingAsync(int id,bool trackChanges);
 
-        Task<IEnumerable<GetOwnerBookingDto>> GetBookings(bool trackChanges);
-        Task<GetOwnerBookingDto?> GetOwnerBookingDetailsAsync(int bookingId, bool trackChanges);
+        Task<IEnumerable<OwnerBookingResponse>> GetBookings(bool trackChanges);
+        Task<OwnerBookingResponse?> GetOwnerBookingDetailsAsync(int bookingId, bool trackChanges);
         Task<ServiceResponse> ConfirmBookingAsync(int bookingId);
-        Task<OwnerPlaygroundAnalyticsDto> GetBookingAnalyticsByOwnerIdAsync();
-        Task<IEnumerable<GetBookingDto>> GetBookingsByPlayer();
+        Task<IEnumerable<BookingResponse>> GetBookingsByPlayer();
+        Task RejectAsync(int bookingId, CancellationToken ct);
+        Task ApproveAsync(int bookingId, CancellationToken ct);
 
     }
 }

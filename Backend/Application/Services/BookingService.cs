@@ -5,7 +5,7 @@ using Application.ServiceInterfaces;
 using AutoMapper;
 using Domain.Entities;
 using Domain.Exceptions;
-using Domain.RepositoryInterfaces;
+using Domain.Enums;
 using Infrastructure.Repositories;
 
 namespace Application.Services
@@ -25,15 +25,17 @@ namespace Application.Services
         public async Task<ServiceResponse> CancelBookingAsync(int id,bool trackChanges)
         {
             var booking = await _repositoryManager.Booking.GetBookingByIdAsync(id, trackChanges);
+
             if (booking is null)
                 return new ServiceResponse(false, $"Booking with id: {id} not found");
-            booking.Status = "Cancelled";
-            booking.UpdatedAt = DateTime.UtcNow;
+
+            booking.Cancel();
             await _repositoryManager.SaveChangesAsync();
+
             return new ServiceResponse(true, "Booking cancelled successfully");
         }
 
-        public async Task<ServiceResponse> CreateBookingAsync(CreatePlaygroundBookingDto createBooking)
+        public async Task<ServiceResponse> CreateBookingAsync(CreateBookingRequest createBooking)
         {
             var playground = await _repositoryManager.Playground.GetPlaygroundByIdAsync(createBooking.PlaygroundId, trackChanges: false);
             if (playground is null)
@@ -42,7 +44,7 @@ namespace Application.Services
             var isAvailable = await _repositoryManager.Booking.IsTimeSlotAvailable(createBooking.PlaygroundId,
                 createBooking.BookingDate, createBooking.StartTime, createBooking.EndTime);
             if (!isAvailable)
-                throw new Exception("The selected time slot is not available for booking.");
+                throw new NotFoundException("The selected time slot is not available for booking.");
 
             var duration = createBooking.EndTime - createBooking.StartTime;
 
@@ -54,7 +56,6 @@ namespace Application.Services
                 StartTime = createBooking.StartTime,
                 EndTime = createBooking.EndTime,
                 TotalPrice = (decimal)duration.TotalHours * playground.PricePerHour,
-                Status = "Pending",
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
@@ -64,58 +65,60 @@ namespace Application.Services
             return new ServiceResponse(true, $"Booking created successfully from {createBooking.StartTime} to {createBooking.EndTime}");
         }
 
-        public async Task<IEnumerable<GetBookingDto>> GetAllBookingAsync(bool trackChanges)
+        public async Task<IEnumerable<BookingResponse>> GetAllBookingAsync(bool trackChanges)
         {
            var bookings = await _repositoryManager.Booking.GetAllBookingAsync(trackChanges);
-           var bookingsDto = _mapper.Map<IEnumerable<GetBookingDto>>(bookings);
+           var bookingsDto = _mapper.Map<IEnumerable<BookingResponse>>(bookings);
            return bookingsDto;
         }
 
-        public async Task<GetBookingDto> GetBookingByIdAsync(int bookingId, bool trackChanges)
+        public async Task<BookingResponse> GetBookingByIdAsync(int bookingId, bool trackChanges)
         {
            var booking = await _repositoryManager.Booking.GetBookingByIdAsync(bookingId, trackChanges);
            if(booking is null)
                throw new NotFoundException($"Booking with id: {bookingId} not found");
 
-           var bookingDto = _mapper.Map<GetBookingDto>(booking);
+           var bookingDto = _mapper.Map<BookingResponse>(booking);
            return bookingDto;
         }
 
-        public async Task<IEnumerable<GetOwnerBookingDto>> GetBookings(bool trackChanges)
+        public async Task<IEnumerable<OwnerBookingResponse>> GetBookings(bool trackChanges)
         {
             var owner = _currentUser.GetRequiredUserId();
             var bookings = await _repositoryManager.Booking.GetBookingsByOwnerAsync(owner, trackChanges);
-            var bookingList = new List<GetOwnerBookingDto>();
+            var bookingList = new List<OwnerBookingResponse>();
             foreach (var booking in bookings)
             {
-                var bookingDto = new GetOwnerBookingDto
-                {
-                    BookingId = booking.BookingId,
-                    PlayerId = booking.PlayerId,
-                    CustomerName = booking.Player.FirstName ,
-                    CustomerEmail = booking.Player.Email!,
-                    PlaygroundId = booking.PlaygroundId,
-                    PlaygroundName = booking.Playground.Name,
-                    BookingDate = booking.BookingDate,
-                    StartTime = booking.StartTime,
-                    EndTime = booking.EndTime,
-                    TotalPrice = booking.TotalPrice,
-                    Status = booking.Status,
-                    CreatedAt = booking.CreatedAt
-                };
+                var playerSummary = new PlayerSummaryResponse(booking.Player.Id, booking.Player.UserName!, booking.Player.PhoneNumber);
+                
+                var bookingDto = new OwnerBookingResponse
+                (
+                    BookingId : booking.BookingId,
+                    PlaygroundId: booking.PlaygroundId,
+                    PlaygroundName: booking.Playground.Name,
+                    Player: playerSummary,
+                    BookingDate: booking.BookingDate,
+                    StartTime: booking.StartTime,
+                    EndTime: booking.EndTime,
+                    TotalPrice: booking.TotalPrice,
+                    Status: booking.Status,
+                    ExpiresAt: booking.ExpiresAt,
+                    CreatedAt: booking.CreatedAt,
+                    Payment: null
+                );
                 bookingList.Add(bookingDto);
             }
             return bookingList;
         }
 
-        public async Task<GetOwnerBookingDto?> GetOwnerBookingDetailsAsync(int bookingId, bool trackChanges)
+        public async Task<OwnerBookingResponse?> GetOwnerBookingDetailsAsync(int bookingId, bool trackChanges)
         {
             var owner = _currentUser.GetRequiredUserId();
             var booking = await _repositoryManager.Booking.GetBookingByOwnerAsync(owner, bookingId, trackChanges);
             if (booking is null)
                 return null;
 
-            return _mapper.Map<GetOwnerBookingDto>(booking);
+            return _mapper.Map<OwnerBookingResponse>(booking);
         }
 
         public async Task<ServiceResponse> ConfirmBookingAsync(int bookingId)
@@ -125,78 +128,22 @@ namespace Application.Services
             if (booking is null)
                 return new ServiceResponse(false, "Booking not found or you do not own the associated playground.");
 
-            if (booking.Status != "Pending")
-                return new ServiceResponse(false, $"Cannot confirm a booking with status '{booking.Status}'. Only pending bookings can be confirmed.");
-
-            booking.Status = "Confirmed";
-            booking.UpdatedAt = DateTime.UtcNow;
+            booking.Confirm();
             await _repositoryManager.SaveChangesAsync();
+
             return new ServiceResponse(true, "Booking confirmed successfully.");
         }
 
-        // I have to change this method
-        public async Task<OwnerPlaygroundAnalyticsDto> GetBookingAnalyticsByOwnerIdAsync()
-        {
-            var ownerId = _currentUser.GetRequiredUserId();
-            var statusCounts = await _repositoryManager.Booking.GetBookingStatusCountsByOwnerAsync(ownerId);
-            var totalBookings = statusCounts.Values.Sum();
-            var confirmedBookings = statusCounts.GetValueOrDefault("Confirmed", 0);
-            var pendingBookings = statusCounts.GetValueOrDefault("Pending", 0);
-            var cancelledBookings = statusCounts.GetValueOrDefault("Cancelled", 0);
-            var cancellationRate = totalBookings > 0 ? (decimal)cancelledBookings / totalBookings * 100 : 0;
-
-            var totalRevenue = await _repositoryManager.Booking.GetRevenueByOwnerAsync(ownerId, confirmedOnly: false);
-            var confirmedRevenue = await _repositoryManager.Booking.GetRevenueByOwnerAsync(ownerId, confirmedOnly: true);
-
-            var playgroundStatsRaw = await _repositoryManager.Booking.GetPlaygroundStatsByOwnerAsync(ownerId);
-            var playgroundStats = new List<PlaygroundPerformanceDto>();
-            foreach (var p in playgroundStatsRaw)
-            {
-                var props = p.GetType().GetProperties();
-                playgroundStats.Add(new PlaygroundPerformanceDto
-                {
-                    PlaygroundId = (int)(props[0].GetValue(p) ?? 0),
-                    PlaygroundName = (string)(props[1].GetValue(p) ?? ""),
-                    SportType = (string)(props[2].GetValue(p) ?? ""),
-                    TotalBookings = (int)(props[3].GetValue(p) ?? 0),
-                    ConfirmedBookings = (int)(props[4].GetValue(p) ?? 0),
-                    CancelledBookings = (int)(props[5].GetValue(p) ?? 0),
-                    Revenue = (decimal)(props[6].GetValue(p) ?? 0m)
-                });
-            }
-
-            var monthlyData = await _repositoryManager.Booking.GetBookingsByMonthAsync(ownerId);
-            var bookingsByMonth = monthlyData.Select(kvp => new BookingsByMonthDto
-            {
-                Month = kvp.Key,
-                Count = kvp.Value,
-                Revenue = 0
-            }).ToList();
-
-            return new OwnerPlaygroundAnalyticsDto
-            {
-                TotalBookings = totalBookings,
-                ConfirmedBookings = confirmedBookings,
-                PendingBookings = pendingBookings,
-                CancelledBookings = cancelledBookings,
-                CancellationRate = Math.Round(cancellationRate, 1),
-                TotalRevenue = totalRevenue,
-                ConfirmedRevenue = confirmedRevenue,
-                PlaygroundStats = playgroundStats,
-                BookingsByMonth = bookingsByMonth
-            };
-        }
-
-        public async Task<IEnumerable<GetBookingDto>> GetBookingsByPlayer()
+        public async Task<IEnumerable<BookingResponse>> GetBookingsByPlayer()
         {
            var playerId = _currentUser.GetRequiredUserId();
             var bookings = await _repositoryManager.Booking.GetBookingsByPlayerId(playerId);
             if(bookings is null)
                 throw new NotFoundException($"No bookings found for player with id: {playerId}");
-            var bookingList = new List<GetBookingDto>();
+            var bookingList = new List<BookingResponse>();
             foreach (var booking in bookings)
             {
-                var bookingDto = new GetBookingDto
+                var bookingDto = new BookingResponse
                 {
                     BookingId = booking.BookingId,
                     PlayerId = booking.PlayerId,
@@ -206,11 +153,40 @@ namespace Application.Services
                     EndTime = booking.EndTime,
                     TotalPrice = booking.TotalPrice,
                     Status = booking.Status,
+                    ExpiresAt = booking.ExpiresAt,
+                    CreatedAt = booking.CreatedAt,
+                    PlaygroundName = booking.Playground?.Name,
+                    PlaygroundImageUrl = booking.Playground?.ImageUrl
                 };
                 bookingList.Add(bookingDto);
             }
             return bookingList;
 
         }
+
+        public async Task ApproveAsync(int bookingId, CancellationToken ct)
+        {
+            var booking = await GetForOwnerAsync(bookingId, ct);
+            booking.Approve();
+            await _repositoryManager.SaveChangesAsync(ct);
+        }
+
+        public async Task RejectAsync(int bookingId, CancellationToken ct)
+        {
+            var booking = await GetForOwnerAsync(bookingId, ct);
+            booking.Reject();
+            await _repositoryManager.Payment.CancelPendingByBookingAsync(bookingId, ct);
+            await _repositoryManager.SaveChangesAsync(ct);
+        }
+
+        private async Task<Booking> GetForOwnerAsync(int bookingId, CancellationToken ct)
+        {
+            var booking = await _repositoryManager.Booking.GetBookingByIdAsync(bookingId, true)
+                ?? throw new NotFoundException($"Booking {bookingId} not found");
+            if (booking.Playground.OwnerId != _currentUser.GetRequiredUserId()) throw new ForbiddenException("Not Available.");
+            return booking;
+        }
+
+
     }
 }
