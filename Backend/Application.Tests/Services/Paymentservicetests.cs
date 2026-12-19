@@ -1,10 +1,14 @@
 using Application.DataTransferObjects.Payment;
+using Application.ServiceInterfaces;
 using Application.Services;
 using AutoFixture;
 using AutoMapper;
 using Domain.Entities;
 using Domain.Exceptions;
+using Domain.ServicesInerface;
 using Infrastructure.Repositories;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Options;
 using Moq;
 using Xunit;
 
@@ -16,9 +20,16 @@ namespace Application.Tests.Services
         private readonly Mock<IMapper> _mapperMock;
         private readonly IFixture _fixture;
         private readonly PaymentService _sut;
-
+        private readonly Mock<ICurrentUserService> _currentUserMock;
+        private readonly Mock<IPaymentGateway> _paymentGatewayMock;
+        private readonly Mock<IMemoryCache> _memoryCachMock; 
+        private readonly Mock<IOptions<PaymentOptions>> _optionsMock;
         public PaymentServiceTests()
         {
+            _optionsMock = new Mock<IOptions<PaymentOptions>>();
+            _currentUserMock = new Mock<ICurrentUserService>();
+            _memoryCachMock = new Mock<IMemoryCache>();
+            _paymentGatewayMock = new Mock<IPaymentGateway>();
             _repositoryManagerMock = new Mock<IRepositoryManager>();
             _mapperMock = new Mock<IMapper>();
             _fixture = new Fixture();
@@ -27,6 +38,10 @@ namespace Application.Tests.Services
             _fixture.Behaviors.Add(new OmitOnRecursionBehavior());
             _sut = new PaymentService(
                 _repositoryManagerMock.Object,
+                _currentUserMock.Object,
+                _paymentGatewayMock.Object,
+                _optionsMock.Object,
+                _memoryCachMock.Object,
                 _mapperMock.Object);
         }
 
