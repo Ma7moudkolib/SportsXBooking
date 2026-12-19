@@ -15,10 +15,10 @@ namespace Infrastructure.Repositories
 
         public async Task<IEnumerable<Playground>> GetAllPlaygroundAsync(bool trackChanges) => await FindAll(trackChanges).OrderBy(p=>p.Name).ToListAsync();
 
-        public async Task<Playground> GetPlaygroundByIdAsync(int id, bool trackChanges) =>
+        public async Task<Playground?> GetPlaygroundByIdAsync(int id, bool trackChanges) =>
           await FindByCondition(p => p.PlaygroundId == id, trackChanges).SingleOrDefaultAsync();
 
-        public async Task<IEnumerable<Playground>> GetPlaygroundsByOwnerAsync(int ownerId, bool trackChanges)=>
+        public async Task<IEnumerable<Playground>> GetPlaygroundsByOwnerAsync(string ownerId, bool trackChanges)=>
             await FindByCondition(p => p.OwnerId == ownerId, trackChanges).ToListAsync();
 
 

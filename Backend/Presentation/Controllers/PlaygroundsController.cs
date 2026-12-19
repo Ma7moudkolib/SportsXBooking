@@ -42,7 +42,7 @@ namespace Presentation.Controllers
         }
 
         [HttpGet("owners/{ownerId}")]
-        public async Task<IActionResult> GetPlaygroundsByOwner(int ownerId)
+        public async Task<IActionResult> GetPlaygroundsByOwner(string ownerId)
         {
             var playgrounds = await _serviceManager.Playground.GetPlaygroundsByOwnerAsync(ownerId, trackChanges: false);
 

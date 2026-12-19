@@ -5,7 +5,7 @@ namespace Application.DataTransferObjects.Playground
     public class CreatePlaygroundDto
     {
         [Required(ErrorMessage = "OwnerId is required")]
-        public int OwnerId { get; set; }
+        public string OwnerId { get; set; }
 
         [Required(ErrorMessage ="Name Of Playground is required. ")]
         public string Name { get; set; }
