@@ -32,7 +32,8 @@ builder.Services.AddMemoryCache();
 builder.Services.AddMemoryCache();
 builder.Services.ConfigureValidation();
 builder.Services.ConfigurePayPalGateway();
-
+builder.Services.ConfigurePaymentOptions(builder.Configuration);
+builder.Services.Configure<PaymentOptions>(builder.Configuration.GetSection("Payment"));
 
 var app = builder.Build();
 var logger = app.Services.GetRequiredService<ILoggerManager>();

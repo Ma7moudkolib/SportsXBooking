@@ -68,11 +68,13 @@ namespace Presentation.Extensions
         }
 
         public static void ConfigureValidation(this IServiceCollection services)=>
-            services.AddScoped<IValidator<CreatePlaygroundBookingDto>, CreatePlaygroundBookingDtoValidator>();
+            services.AddScoped<IValidator<CreateBookingRequest>, CreatePlaygroundBookingDtoValidator>();
 
         public static void ConfigurePayPalGateway(this IServiceCollection services)=> 
           services.AddHttpClient<IPaymentGateway, PayPalGateway>();
-        
+        public static void ConfigurePaymentOptions(this IServiceCollection services, IConfiguration configuration) =>
+            services.Configure<PaymentOptions>(configuration.GetSection("Payment"));
+
 
     }
 }
