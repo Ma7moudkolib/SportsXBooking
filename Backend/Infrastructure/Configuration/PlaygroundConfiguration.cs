@@ -19,7 +19,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 1,
-                    OwnerId = 4,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 1",
                     Location = "Cairo, Nasr City",
                     SportType = "Padel",
@@ -31,7 +31,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 2,
-                    OwnerId = 5,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 2",
                     Location = "Cairo, Maadi",
                     SportType = "Tennis",
@@ -43,7 +43,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 3,
-                    OwnerId = 6,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 3",
                     Location = "Cairo, Zamalek",
                     SportType = "Football",
@@ -55,7 +55,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 4,
-                    OwnerId = 7,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 4",
                     Location = "Alexandria, Smouha",
                     SportType = "Padel",
@@ -67,7 +67,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 5,
-                    OwnerId = 8,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 5",
                     Location = "Giza, 6th October",
                     SportType = "Tennis",
@@ -79,7 +79,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 6,
-                    OwnerId = 9,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 6",
                     Location = "Cairo, Nasr City",
                     SportType = "Football",
@@ -91,7 +91,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 7,
-                    OwnerId = 10,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 7",
                     Location = "Cairo, Maadi",
                     SportType = "Padel",
@@ -103,7 +103,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 8,
-                    OwnerId = 11,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 8",
                     Location = "Cairo, Zamalek",
                     SportType = "Tennis",
@@ -115,7 +115,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 9,
-                    OwnerId = 12,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 9",
                     Location = "Alexandria, Smouha",
                     SportType = "Football",
@@ -127,7 +127,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 10,
-                    OwnerId = 13,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 10",
                     Location = "Giza, 6th October",
                     SportType = "Padel",
@@ -139,7 +139,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 11,
-                    OwnerId = 4,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 11",
                     Location = "Cairo, Nasr City",
                     SportType = "Tennis",
@@ -151,7 +151,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 12,
-                    OwnerId = 5,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 12",
                     Location = "Cairo, Maadi",
                     SportType = "Football",
@@ -163,7 +163,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 13,
-                    OwnerId = 6,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 13",
                     Location = "Cairo, Zamalek",
                     SportType = "Padel",
@@ -175,7 +175,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 14,
-                    OwnerId = 7,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 14",
                     Location = "Alexandria, Smouha",
                     SportType = "Tennis",
@@ -187,7 +187,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 15,
-                    OwnerId = 8,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 15",
                     Location = "Giza, 6th October",
                     SportType = "Football",
@@ -199,7 +199,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 16,
-                    OwnerId = 9,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 16",
                     Location = "Cairo, Nasr City",
                     SportType = "Padel",
@@ -211,7 +211,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 17,
-                    OwnerId = 10,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 17",
                     Location = "Cairo, Maadi",
                     SportType = "Tennis",
@@ -223,7 +223,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 18,
-                    OwnerId = 11,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 18",
                     Location = "Cairo, Zamalek",
                     SportType = "Football",
@@ -235,7 +235,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 19,
-                    OwnerId = 12,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 19",
                     Location = "Alexandria, Smouha",
                     SportType = "Padel",
@@ -247,7 +247,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 20,
-                    OwnerId = 13,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 20",
                     Location = "Giza, 6th October",
                     SportType = "Tennis",
@@ -259,7 +259,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 21,
-                    OwnerId = 4,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 21",
                     Location = "Cairo, Nasr City",
                     SportType = "Football",
@@ -271,7 +271,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 22,
-                    OwnerId = 5,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 22",
                     Location = "Cairo, Maadi",
                     SportType = "Padel",
@@ -283,7 +283,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 23,
-                    OwnerId = 6,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 23",
                     Location = "Cairo, Zamalek",
                     SportType = "Tennis",
@@ -295,7 +295,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 24,
-                    OwnerId = 7,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 24",
                     Location = "Alexandria, Smouha",
                     SportType = "Football",
@@ -307,7 +307,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 25,
-                    OwnerId = 8,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 25",
                     Location = "Giza, 6th October",
                     SportType = "Padel",
@@ -319,7 +319,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 26,
-                    OwnerId = 9,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 26",
                     Location = "Cairo, Nasr City",
                     SportType = "Tennis",
@@ -331,7 +331,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 27,
-                    OwnerId = 10,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 27",
                     Location = "Cairo, Maadi",
                     SportType = "Football",
@@ -343,7 +343,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 28,
-                    OwnerId = 11,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 28",
                     Location = "Cairo, Zamalek",
                     SportType = "Padel",
@@ -355,7 +355,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 29,
-                    OwnerId = 12,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 29",
                     Location = "Alexandria, Smouha",
                     SportType = "Tennis",
@@ -367,7 +367,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 30,
-                    OwnerId = 13,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 30",
                     Location = "Giza, 6th October",
                     SportType = "Football",
@@ -379,7 +379,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 31,
-                    OwnerId = 4,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 31",
                     Location = "Cairo, Nasr City",
                     SportType = "Padel",
@@ -391,7 +391,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 32,
-                    OwnerId = 5,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 32",
                     Location = "Cairo, Maadi",
                     SportType = "Tennis",
@@ -403,7 +403,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 33,
-                    OwnerId = 6,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 33",
                     Location = "Cairo, Zamalek",
                     SportType = "Football",
@@ -415,7 +415,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 34,
-                    OwnerId = 7,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 34",
                     Location = "Alexandria, Smouha",
                     SportType = "Padel",
@@ -427,7 +427,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 35,
-                    OwnerId = 8,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 35",
                     Location = "Giza, 6th October",
                     SportType = "Tennis",
@@ -439,7 +439,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 36,
-                    OwnerId = 9,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 36",
                     Location = "Cairo, Nasr City",
                     SportType = "Football",
@@ -451,7 +451,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 37,
-                    OwnerId = 10,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 37",
                     Location = "Cairo, Maadi",
                     SportType = "Padel",
@@ -463,7 +463,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 38,
-                    OwnerId = 11,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Tennis Arena 38",
                     Location = "Cairo, Zamalek",
                     SportType = "Tennis",
@@ -475,7 +475,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 39,
-                    OwnerId = 12,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Football Arena 39",
                     Location = "Alexandria, Smouha",
                     SportType = "Football",
@@ -487,7 +487,7 @@ namespace Infrastructure.Configuration
                 new Playground
                 {
                     PlaygroundId = 40,
-                    OwnerId = 13,
+                    OwnerId = "a0000000-0000-4000-8000-000000000001",
                     Name = "Padel Arena 40",
                     Location = "Giza, 6th October",
                     SportType = "Padel",

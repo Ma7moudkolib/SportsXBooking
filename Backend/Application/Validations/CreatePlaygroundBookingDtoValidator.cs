@@ -5,7 +5,7 @@ using System.Net.NetworkInformation;
 
 namespace Application.Validations
 {
-    public sealed class CreatePlaygroundBookingDtoValidator : AbstractValidator<CreatePlaygroundBookingDto>
+    public sealed class CreatePlaygroundBookingDtoValidator : AbstractValidator<CreateBookingRequest>
     {
         public CreatePlaygroundBookingDtoValidator()
         {

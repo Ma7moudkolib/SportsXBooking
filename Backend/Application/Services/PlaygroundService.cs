@@ -65,7 +65,7 @@ namespace Application.Services
             return playgroundDto;
         }
 
-        public async Task<IEnumerable<GetPlaygroundDto>> GetPlaygroundsByOwnerAsync(int ownerId, bool trackChanges)
+        public async Task<IEnumerable<GetPlaygroundDto>> GetPlaygroundsByOwnerAsync(string ownerId, bool trackChanges)
         {
            var playgrounds =await _repositoryManager.Playground.GetPlaygroundsByOwnerAsync(ownerId, trackChanges);
            if (!playgrounds.Any())
@@ -73,18 +73,6 @@ namespace Application.Services
             var playgroundsDto = _mapper.Map<IEnumerable<GetPlaygroundDto>>(playgrounds);
             return playgroundsDto;
         }
-
-        #region SearchForPlaygroundAsync
-        //public async Task<IEnumerable<GetPlaygroundDto>> SearchForPlaygroundAsync(string sportType, string city, bool trackChanges)
-        //{
-        //    var playgrounds = await _repositoryManager.Playground.SearchAsync(sportType, city, trackChanges);
-        //    if (!playgrounds.Any())
-        //        return new List<GetPlaygroundDto>();
-        //    var playgroundsDto = _mapper.Map<IEnumerable<GetPlaygroundDto>>(playgrounds);
-        //    return playgroundsDto;
-        //}
-
-        #endregion
 
         public async Task<ServiceResponse> UpdatePlaygroundAsync(UpdatePlaygroundDto updatePlayground , bool trackChanges)
         {

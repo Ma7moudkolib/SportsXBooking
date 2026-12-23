@@ -5,37 +5,18 @@ namespace Domain.Entities
 {
     public class Playground
     {
-        [Key]
         public int PlaygroundId { get; set; }
+        public string OwnerId { get; set; }
 
-        [Required]
-        public int OwnerId { get; set; }
-
-        [Required]
-        [MaxLength(100)]
-        public string Name { get; set; }
-
-        [MaxLength(255)]
-        public string Location { get; set; }
-
-        [Required]
-        [MaxLength(50)]
-        public string SportType { get; set; } // Football, Tennis, Basketball...
-
-        [Column(TypeName = "decimal(10,2)")]
+        public string Name { get; set; } = string.Empty;
+        public string Location { get; set; } = string.Empty;
+        public string SportType { get; set; } = string.Empty;   // Football, Tennis, Basketball...
         public decimal PricePerHour { get; set; }
-
-        [MaxLength(255)]
-        public string ImageUrl { get; set; }   // ✅ Single image column
-
+        public string? ImageUrl { get; set; }                    // Cloudinary secure URL
         public bool IsAvailable { get; set; } = true;
-
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-        // Navigation
-        [ForeignKey("OwnerId")]
-        public User Owner { get; set; }
-
+        public User Owner { get; set; } = null!;
         public ICollection<Booking> Bookings { get; set; } = new List<Booking>();
         public ICollection<Review> Reviews { get; set; } = new List<Review>();
     }

@@ -39,8 +39,12 @@ namespace Infrastructure.Migrations
                     b.Property<TimeSpan>("EndTime")
                         .HasColumnType("time");
 
-                    b.Property<int>("PlayerId")
-                        .HasColumnType("int");
+                    b.Property<TimeSpan?>("ExpiresAt")
+                        .HasColumnType("time");
+
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("PlaygroundId")
                         .HasColumnType("int");
@@ -48,10 +52,8 @@ namespace Infrastructure.Migrations
                     b.Property<TimeSpan>("StartTime")
                         .HasColumnType("time");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.Property<decimal>("TotalPrice")
                         .HasPrecision(10, 2)
@@ -75,10 +77,10 @@ namespace Infrastructure.Migrations
                             BookingDate = new DateTime(2026, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
                             EndTime = new TimeSpan(0, 9, 0, 0, 0),
-                            PlayerId = 14,
+                            PlayerId = "b0000000-0000-4000-8000-000000000001",
                             PlaygroundId = 1,
                             StartTime = new TimeSpan(0, 8, 0, 0, 0),
-                            Status = "Pending",
+                            Status = 0,
                             TotalPrice = 198m,
                             UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -88,10 +90,10 @@ namespace Infrastructure.Migrations
                             BookingDate = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
                             EndTime = new TimeSpan(0, 11, 0, 0, 0),
-                            PlayerId = 15,
+                            PlayerId = "b0000000-0000-4000-8000-000000000001",
                             PlaygroundId = 2,
                             StartTime = new TimeSpan(0, 9, 0, 0, 0),
-                            Status = "Pending",
+                            Status = 0,
                             TotalPrice = 146m,
                             UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -101,10 +103,10 @@ namespace Infrastructure.Migrations
                             BookingDate = new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
                             EndTime = new TimeSpan(0, 11, 0, 0, 0),
-                            PlayerId = 16,
+                            PlayerId = "b0000000-0000-4000-8000-000000000002",
                             PlaygroundId = 3,
                             StartTime = new TimeSpan(0, 10, 0, 0, 0),
-                            Status = "Confirmed",
+                            Status = 0,
                             TotalPrice = 214m,
                             UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -114,674 +116,11 @@ namespace Infrastructure.Migrations
                             BookingDate = new DateTime(2026, 2, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
                             EndTime = new TimeSpan(0, 13, 0, 0, 0),
-                            PlayerId = 17,
+                            PlayerId = "b0000000-0000-4000-8000-000000000001",
                             PlaygroundId = 4,
                             StartTime = new TimeSpan(0, 11, 0, 0, 0),
-                            Status = "Pending",
+                            Status = 0,
                             TotalPrice = 162m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 5,
-                            BookingDate = new DateTime(2026, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 13, 0, 0, 0),
-                            PlayerId = 18,
-                            PlaygroundId = 5,
-                            StartTime = new TimeSpan(0, 12, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 230m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 6,
-                            BookingDate = new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 15, 0, 0, 0),
-                            PlayerId = 19,
-                            PlaygroundId = 6,
-                            StartTime = new TimeSpan(0, 13, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 178m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 7,
-                            BookingDate = new DateTime(2026, 2, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 15, 0, 0, 0),
-                            PlayerId = 20,
-                            PlaygroundId = 7,
-                            StartTime = new TimeSpan(0, 14, 0, 0, 0),
-                            Status = "Cancelled",
-                            TotalPrice = 246m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 8,
-                            BookingDate = new DateTime(2026, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 17, 0, 0, 0),
-                            PlayerId = 21,
-                            PlaygroundId = 8,
-                            StartTime = new TimeSpan(0, 15, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 194m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 9,
-                            BookingDate = new DateTime(2026, 2, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 17, 0, 0, 0),
-                            PlayerId = 22,
-                            PlaygroundId = 9,
-                            StartTime = new TimeSpan(0, 16, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 262m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 10,
-                            BookingDate = new DateTime(2026, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 19, 0, 0, 0),
-                            PlayerId = 23,
-                            PlaygroundId = 10,
-                            StartTime = new TimeSpan(0, 17, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 210m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 11,
-                            BookingDate = new DateTime(2026, 2, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 9, 0, 0, 0),
-                            PlayerId = 24,
-                            PlaygroundId = 11,
-                            StartTime = new TimeSpan(0, 8, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 278m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 12,
-                            BookingDate = new DateTime(2026, 2, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 11, 0, 0, 0),
-                            PlayerId = 25,
-                            PlaygroundId = 12,
-                            StartTime = new TimeSpan(0, 9, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 226m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 13,
-                            BookingDate = new DateTime(2026, 2, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 11, 0, 0, 0),
-                            PlayerId = 26,
-                            PlaygroundId = 13,
-                            StartTime = new TimeSpan(0, 10, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 294m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 14,
-                            BookingDate = new DateTime(2026, 2, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 13, 0, 0, 0),
-                            PlayerId = 27,
-                            PlaygroundId = 14,
-                            StartTime = new TimeSpan(0, 11, 0, 0, 0),
-                            Status = "Cancelled",
-                            TotalPrice = 242m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 15,
-                            BookingDate = new DateTime(2026, 2, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 13, 0, 0, 0),
-                            PlayerId = 28,
-                            PlaygroundId = 15,
-                            StartTime = new TimeSpan(0, 12, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 310m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 16,
-                            BookingDate = new DateTime(2026, 2, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 15, 0, 0, 0),
-                            PlayerId = 29,
-                            PlaygroundId = 1,
-                            StartTime = new TimeSpan(0, 13, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 138m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 17,
-                            BookingDate = new DateTime(2026, 2, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 15, 0, 0, 0),
-                            PlayerId = 30,
-                            PlaygroundId = 2,
-                            StartTime = new TimeSpan(0, 14, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 206m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 18,
-                            BookingDate = new DateTime(2026, 2, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 17, 0, 0, 0),
-                            PlayerId = 31,
-                            PlaygroundId = 3,
-                            StartTime = new TimeSpan(0, 15, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 154m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 19,
-                            BookingDate = new DateTime(2026, 2, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 17, 0, 0, 0),
-                            PlayerId = 32,
-                            PlaygroundId = 4,
-                            StartTime = new TimeSpan(0, 16, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 222m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 20,
-                            BookingDate = new DateTime(2026, 2, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 19, 0, 0, 0),
-                            PlayerId = 33,
-                            PlaygroundId = 5,
-                            StartTime = new TimeSpan(0, 17, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 170m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 21,
-                            BookingDate = new DateTime(2026, 2, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 9, 0, 0, 0),
-                            PlayerId = 34,
-                            PlaygroundId = 6,
-                            StartTime = new TimeSpan(0, 8, 0, 0, 0),
-                            Status = "Cancelled",
-                            TotalPrice = 238m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 22,
-                            BookingDate = new DateTime(2026, 2, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 11, 0, 0, 0),
-                            PlayerId = 35,
-                            PlaygroundId = 7,
-                            StartTime = new TimeSpan(0, 9, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 186m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 23,
-                            BookingDate = new DateTime(2026, 2, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 11, 0, 0, 0),
-                            PlayerId = 36,
-                            PlaygroundId = 8,
-                            StartTime = new TimeSpan(0, 10, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 254m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 24,
-                            BookingDate = new DateTime(2026, 2, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 13, 0, 0, 0),
-                            PlayerId = 37,
-                            PlaygroundId = 9,
-                            StartTime = new TimeSpan(0, 11, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 202m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 25,
-                            BookingDate = new DateTime(2026, 2, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 13, 0, 0, 0),
-                            PlayerId = 38,
-                            PlaygroundId = 10,
-                            StartTime = new TimeSpan(0, 12, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 270m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 26,
-                            BookingDate = new DateTime(2026, 2, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 15, 0, 0, 0),
-                            PlayerId = 39,
-                            PlaygroundId = 11,
-                            StartTime = new TimeSpan(0, 13, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 218m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 27,
-                            BookingDate = new DateTime(2026, 2, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 15, 0, 0, 0),
-                            PlayerId = 40,
-                            PlaygroundId = 12,
-                            StartTime = new TimeSpan(0, 14, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 286m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 28,
-                            BookingDate = new DateTime(2026, 2, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 17, 0, 0, 0),
-                            PlayerId = 41,
-                            PlaygroundId = 13,
-                            StartTime = new TimeSpan(0, 15, 0, 0, 0),
-                            Status = "Cancelled",
-                            TotalPrice = 234m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 29,
-                            BookingDate = new DateTime(2026, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 17, 0, 0, 0),
-                            PlayerId = 42,
-                            PlaygroundId = 14,
-                            StartTime = new TimeSpan(0, 16, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 302m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 30,
-                            BookingDate = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 19, 0, 0, 0),
-                            PlayerId = 43,
-                            PlaygroundId = 15,
-                            StartTime = new TimeSpan(0, 17, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 250m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 31,
-                            BookingDate = new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 9, 0, 0, 0),
-                            PlayerId = 44,
-                            PlaygroundId = 1,
-                            StartTime = new TimeSpan(0, 8, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 198m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 32,
-                            BookingDate = new DateTime(2026, 2, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 11, 0, 0, 0),
-                            PlayerId = 45,
-                            PlaygroundId = 2,
-                            StartTime = new TimeSpan(0, 9, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 146m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 33,
-                            BookingDate = new DateTime(2026, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 11, 0, 0, 0),
-                            PlayerId = 46,
-                            PlaygroundId = 3,
-                            StartTime = new TimeSpan(0, 10, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 214m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 34,
-                            BookingDate = new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 13, 0, 0, 0),
-                            PlayerId = 47,
-                            PlaygroundId = 4,
-                            StartTime = new TimeSpan(0, 11, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 162m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 35,
-                            BookingDate = new DateTime(2026, 2, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 13, 0, 0, 0),
-                            PlayerId = 48,
-                            PlaygroundId = 5,
-                            StartTime = new TimeSpan(0, 12, 0, 0, 0),
-                            Status = "Cancelled",
-                            TotalPrice = 230m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 36,
-                            BookingDate = new DateTime(2026, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 15, 0, 0, 0),
-                            PlayerId = 49,
-                            PlaygroundId = 6,
-                            StartTime = new TimeSpan(0, 13, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 178m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 37,
-                            BookingDate = new DateTime(2026, 2, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 15, 0, 0, 0),
-                            PlayerId = 50,
-                            PlaygroundId = 7,
-                            StartTime = new TimeSpan(0, 14, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 246m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 38,
-                            BookingDate = new DateTime(2026, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 17, 0, 0, 0),
-                            PlayerId = 51,
-                            PlaygroundId = 8,
-                            StartTime = new TimeSpan(0, 15, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 194m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 39,
-                            BookingDate = new DateTime(2026, 2, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 17, 0, 0, 0),
-                            PlayerId = 52,
-                            PlaygroundId = 9,
-                            StartTime = new TimeSpan(0, 16, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 262m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 40,
-                            BookingDate = new DateTime(2026, 2, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 19, 0, 0, 0),
-                            PlayerId = 53,
-                            PlaygroundId = 10,
-                            StartTime = new TimeSpan(0, 17, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 210m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 41,
-                            BookingDate = new DateTime(2026, 2, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 9, 0, 0, 0),
-                            PlayerId = 54,
-                            PlaygroundId = 11,
-                            StartTime = new TimeSpan(0, 8, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 278m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 42,
-                            BookingDate = new DateTime(2026, 2, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 11, 0, 0, 0),
-                            PlayerId = 55,
-                            PlaygroundId = 12,
-                            StartTime = new TimeSpan(0, 9, 0, 0, 0),
-                            Status = "Cancelled",
-                            TotalPrice = 226m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 43,
-                            BookingDate = new DateTime(2026, 2, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 11, 0, 0, 0),
-                            PlayerId = 56,
-                            PlaygroundId = 13,
-                            StartTime = new TimeSpan(0, 10, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 294m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 44,
-                            BookingDate = new DateTime(2026, 2, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 13, 0, 0, 0),
-                            PlayerId = 57,
-                            PlaygroundId = 14,
-                            StartTime = new TimeSpan(0, 11, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 242m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 45,
-                            BookingDate = new DateTime(2026, 2, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 13, 0, 0, 0),
-                            PlayerId = 58,
-                            PlaygroundId = 15,
-                            StartTime = new TimeSpan(0, 12, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 310m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 46,
-                            BookingDate = new DateTime(2026, 2, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 15, 0, 0, 0),
-                            PlayerId = 59,
-                            PlaygroundId = 1,
-                            StartTime = new TimeSpan(0, 13, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 138m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 47,
-                            BookingDate = new DateTime(2026, 2, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 15, 0, 0, 0),
-                            PlayerId = 60,
-                            PlaygroundId = 2,
-                            StartTime = new TimeSpan(0, 14, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 206m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 48,
-                            BookingDate = new DateTime(2026, 2, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 17, 0, 0, 0),
-                            PlayerId = 61,
-                            PlaygroundId = 3,
-                            StartTime = new TimeSpan(0, 15, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 154m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 49,
-                            BookingDate = new DateTime(2026, 2, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 17, 0, 0, 0),
-                            PlayerId = 62,
-                            PlaygroundId = 4,
-                            StartTime = new TimeSpan(0, 16, 0, 0, 0),
-                            Status = "Cancelled",
-                            TotalPrice = 222m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 50,
-                            BookingDate = new DateTime(2026, 2, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 19, 0, 0, 0),
-                            PlayerId = 63,
-                            PlaygroundId = 5,
-                            StartTime = new TimeSpan(0, 17, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 170m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 51,
-                            BookingDate = new DateTime(2026, 2, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 9, 0, 0, 0),
-                            PlayerId = 14,
-                            PlaygroundId = 6,
-                            StartTime = new TimeSpan(0, 8, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 238m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 52,
-                            BookingDate = new DateTime(2026, 2, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 11, 0, 0, 0),
-                            PlayerId = 15,
-                            PlaygroundId = 7,
-                            StartTime = new TimeSpan(0, 9, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 186m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 53,
-                            BookingDate = new DateTime(2026, 2, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 11, 0, 0, 0),
-                            PlayerId = 16,
-                            PlaygroundId = 8,
-                            StartTime = new TimeSpan(0, 10, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 254m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 54,
-                            BookingDate = new DateTime(2026, 2, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 13, 0, 0, 0),
-                            PlayerId = 17,
-                            PlaygroundId = 9,
-                            StartTime = new TimeSpan(0, 11, 0, 0, 0),
-                            Status = "Confirmed",
-                            TotalPrice = 202m,
-                            UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            BookingId = 55,
-                            BookingDate = new DateTime(2026, 2, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EndTime = new TimeSpan(0, 13, 0, 0, 0),
-                            PlayerId = 18,
-                            PlaygroundId = 10,
-                            StartTime = new TimeSpan(0, 12, 0, 0, 0),
-                            Status = "Pending",
-                            TotalPrice = 270m,
                             UpdatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
@@ -795,588 +134,71 @@ namespace Infrastructure.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PaymentId"));
 
                     b.Property<decimal>("Amount")
-                        .HasPrecision(10, 2)
-                        .HasColumnType("decimal(10,2)");
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("BookingId")
                         .HasColumnType("int");
 
-                    b.Property<string>("PaymentMethod")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
-                    b.Property<string>("PaymentStatus")
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)");
+
+                    b.Property<string>("Method")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<DateTime>("TransactionDate")
+                    b.Property<DateTime?>("PaidAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("TransactionId")
+                    b.Property<string>("PayerEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("Provider")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<decimal?>("ProviderAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("ProviderCaptureId")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("ProviderCurrency")
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)");
+
+                    b.Property<string>("ProviderOrderId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("RawResponse")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.HasKey("PaymentId");
 
-                    b.HasIndex("BookingId")
-                        .IsUnique();
+                    b.HasIndex("BookingId");
 
-                    b.ToTable("Payments");
+                    b.HasIndex("ProviderOrderId")
+                        .IsUnique()
+                        .HasFilter("[ProviderOrderId] IS NOT NULL");
 
-                    b.HasData(
-                        new
-                        {
-                            PaymentId = 1,
-                            Amount = 206m,
-                            BookingId = 1,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 1, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0001"
-                        },
-                        new
-                        {
-                            PaymentId = 2,
-                            Amount = 154m,
-                            BookingId = 2,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 2, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0002"
-                        },
-                        new
-                        {
-                            PaymentId = 3,
-                            Amount = 222m,
-                            BookingId = 3,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 3, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0003"
-                        },
-                        new
-                        {
-                            PaymentId = 4,
-                            Amount = 170m,
-                            BookingId = 4,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 4, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0004"
-                        },
-                        new
-                        {
-                            PaymentId = 5,
-                            Amount = 238m,
-                            BookingId = 5,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 5, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0005"
-                        },
-                        new
-                        {
-                            PaymentId = 6,
-                            Amount = 186m,
-                            BookingId = 6,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 6, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0006"
-                        },
-                        new
-                        {
-                            PaymentId = 7,
-                            Amount = 254m,
-                            BookingId = 7,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 7, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0007"
-                        },
-                        new
-                        {
-                            PaymentId = 8,
-                            Amount = 202m,
-                            BookingId = 8,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 8, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0008"
-                        },
-                        new
-                        {
-                            PaymentId = 9,
-                            Amount = 270m,
-                            BookingId = 9,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Failed",
-                            TransactionDate = new DateTime(2026, 2, 9, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0009"
-                        },
-                        new
-                        {
-                            PaymentId = 10,
-                            Amount = 218m,
-                            BookingId = 10,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 10, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0010"
-                        },
-                        new
-                        {
-                            PaymentId = 11,
-                            Amount = 286m,
-                            BookingId = 11,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 11, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0011"
-                        },
-                        new
-                        {
-                            PaymentId = 12,
-                            Amount = 234m,
-                            BookingId = 12,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 12, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0012"
-                        },
-                        new
-                        {
-                            PaymentId = 13,
-                            Amount = 302m,
-                            BookingId = 13,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 13, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0013"
-                        },
-                        new
-                        {
-                            PaymentId = 14,
-                            Amount = 250m,
-                            BookingId = 14,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 14, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0014"
-                        },
-                        new
-                        {
-                            PaymentId = 15,
-                            Amount = 198m,
-                            BookingId = 15,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 15, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0015"
-                        },
-                        new
-                        {
-                            PaymentId = 16,
-                            Amount = 146m,
-                            BookingId = 16,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 16, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0016"
-                        },
-                        new
-                        {
-                            PaymentId = 17,
-                            Amount = 214m,
-                            BookingId = 17,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 17, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0017"
-                        },
-                        new
-                        {
-                            PaymentId = 18,
-                            Amount = 162m,
-                            BookingId = 18,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Failed",
-                            TransactionDate = new DateTime(2026, 2, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0018"
-                        },
-                        new
-                        {
-                            PaymentId = 19,
-                            Amount = 230m,
-                            BookingId = 19,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 19, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0019"
-                        },
-                        new
-                        {
-                            PaymentId = 20,
-                            Amount = 178m,
-                            BookingId = 20,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 20, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0020"
-                        },
-                        new
-                        {
-                            PaymentId = 21,
-                            Amount = 246m,
-                            BookingId = 21,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 21, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0021"
-                        },
-                        new
-                        {
-                            PaymentId = 22,
-                            Amount = 194m,
-                            BookingId = 22,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 22, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0022"
-                        },
-                        new
-                        {
-                            PaymentId = 23,
-                            Amount = 262m,
-                            BookingId = 23,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 23, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0023"
-                        },
-                        new
-                        {
-                            PaymentId = 24,
-                            Amount = 210m,
-                            BookingId = 24,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 24, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0024"
-                        },
-                        new
-                        {
-                            PaymentId = 25,
-                            Amount = 278m,
-                            BookingId = 25,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 25, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0025"
-                        },
-                        new
-                        {
-                            PaymentId = 26,
-                            Amount = 226m,
-                            BookingId = 26,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 26, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0026"
-                        },
-                        new
-                        {
-                            PaymentId = 27,
-                            Amount = 294m,
-                            BookingId = 27,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Failed",
-                            TransactionDate = new DateTime(2026, 2, 27, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0027"
-                        },
-                        new
-                        {
-                            PaymentId = 28,
-                            Amount = 242m,
-                            BookingId = 28,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 28, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0028"
-                        },
-                        new
-                        {
-                            PaymentId = 29,
-                            Amount = 310m,
-                            BookingId = 29,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 1, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0029"
-                        },
-                        new
-                        {
-                            PaymentId = 30,
-                            Amount = 138m,
-                            BookingId = 30,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 2, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0030"
-                        },
-                        new
-                        {
-                            PaymentId = 31,
-                            Amount = 206m,
-                            BookingId = 31,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 3, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0031"
-                        },
-                        new
-                        {
-                            PaymentId = 32,
-                            Amount = 154m,
-                            BookingId = 32,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 4, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0032"
-                        },
-                        new
-                        {
-                            PaymentId = 33,
-                            Amount = 222m,
-                            BookingId = 33,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 5, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0033"
-                        },
-                        new
-                        {
-                            PaymentId = 34,
-                            Amount = 170m,
-                            BookingId = 34,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 6, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0034"
-                        },
-                        new
-                        {
-                            PaymentId = 35,
-                            Amount = 238m,
-                            BookingId = 35,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 7, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0035"
-                        },
-                        new
-                        {
-                            PaymentId = 36,
-                            Amount = 186m,
-                            BookingId = 36,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Failed",
-                            TransactionDate = new DateTime(2026, 2, 8, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0036"
-                        },
-                        new
-                        {
-                            PaymentId = 37,
-                            Amount = 254m,
-                            BookingId = 37,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 9, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0037"
-                        },
-                        new
-                        {
-                            PaymentId = 38,
-                            Amount = 202m,
-                            BookingId = 38,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 10, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0038"
-                        },
-                        new
-                        {
-                            PaymentId = 39,
-                            Amount = 270m,
-                            BookingId = 39,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 11, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0039"
-                        },
-                        new
-                        {
-                            PaymentId = 40,
-                            Amount = 218m,
-                            BookingId = 40,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 12, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0040"
-                        },
-                        new
-                        {
-                            PaymentId = 41,
-                            Amount = 286m,
-                            BookingId = 41,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 13, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0041"
-                        },
-                        new
-                        {
-                            PaymentId = 42,
-                            Amount = 234m,
-                            BookingId = 42,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 14, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0042"
-                        },
-                        new
-                        {
-                            PaymentId = 43,
-                            Amount = 302m,
-                            BookingId = 43,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 15, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0043"
-                        },
-                        new
-                        {
-                            PaymentId = 44,
-                            Amount = 250m,
-                            BookingId = 44,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 16, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0044"
-                        },
-                        new
-                        {
-                            PaymentId = 45,
-                            Amount = 198m,
-                            BookingId = 45,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Failed",
-                            TransactionDate = new DateTime(2026, 2, 17, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0045"
-                        },
-                        new
-                        {
-                            PaymentId = 46,
-                            Amount = 146m,
-                            BookingId = 46,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0046"
-                        },
-                        new
-                        {
-                            PaymentId = 47,
-                            Amount = 214m,
-                            BookingId = 47,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 19, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0047"
-                        },
-                        new
-                        {
-                            PaymentId = 48,
-                            Amount = 162m,
-                            BookingId = 48,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 20, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0048"
-                        },
-                        new
-                        {
-                            PaymentId = 49,
-                            Amount = 230m,
-                            BookingId = 49,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 21, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0049"
-                        },
-                        new
-                        {
-                            PaymentId = 50,
-                            Amount = 178m,
-                            BookingId = 50,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 22, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0050"
-                        },
-                        new
-                        {
-                            PaymentId = 51,
-                            Amount = 246m,
-                            BookingId = 51,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 23, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0051"
-                        },
-                        new
-                        {
-                            PaymentId = 52,
-                            Amount = 194m,
-                            BookingId = 52,
-                            PaymentMethod = "Wallet",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 24, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0052"
-                        },
-                        new
-                        {
-                            PaymentId = 53,
-                            Amount = 262m,
-                            BookingId = 53,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 25, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0053"
-                        },
-                        new
-                        {
-                            PaymentId = 54,
-                            Amount = 210m,
-                            BookingId = 54,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Failed",
-                            TransactionDate = new DateTime(2026, 2, 26, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0054"
-                        },
-                        new
-                        {
-                            PaymentId = 55,
-                            Amount = 278m,
-                            BookingId = 55,
-                            PaymentMethod = "CreditCard",
-                            PaymentStatus = "Paid",
-                            TransactionDate = new DateTime(2026, 2, 27, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            TransactionId = "TXN-2026-0055"
-                        });
+                    b.ToTable("Payments", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.Playground", b =>
@@ -1391,25 +213,22 @@ namespace Infrastructure.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsAvailable")
                         .HasColumnType("bit");
 
                     b.Property<string>("Location")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("OwnerId")
-                        .HasColumnType("int");
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<decimal>("PricePerHour")
                         .HasPrecision(10, 2)
@@ -1417,8 +236,7 @@ namespace Infrastructure.Migrations
 
                     b.Property<string>("SportType")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("PlaygroundId");
 
@@ -1435,7 +253,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Nasr City",
                             Name = "Padel Arena 1",
-                            OwnerId = 4,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 130m,
                             SportType = "Padel"
                         },
@@ -1447,7 +265,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Maadi",
                             Name = "Tennis Arena 2",
-                            OwnerId = 5,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 140m,
                             SportType = "Tennis"
                         },
@@ -1459,7 +277,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Zamalek",
                             Name = "Football Arena 3",
-                            OwnerId = 6,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 150m,
                             SportType = "Football"
                         },
@@ -1471,7 +289,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Alexandria, Smouha",
                             Name = "Padel Arena 4",
-                            OwnerId = 7,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 160m,
                             SportType = "Padel"
                         },
@@ -1483,7 +301,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Giza, 6th October",
                             Name = "Tennis Arena 5",
-                            OwnerId = 8,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 170m,
                             SportType = "Tennis"
                         },
@@ -1495,7 +313,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Nasr City",
                             Name = "Football Arena 6",
-                            OwnerId = 9,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 180m,
                             SportType = "Football"
                         },
@@ -1507,7 +325,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Maadi",
                             Name = "Padel Arena 7",
-                            OwnerId = 10,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 190m,
                             SportType = "Padel"
                         },
@@ -1519,7 +337,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Zamalek",
                             Name = "Tennis Arena 8",
-                            OwnerId = 11,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 200m,
                             SportType = "Tennis"
                         },
@@ -1531,7 +349,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Alexandria, Smouha",
                             Name = "Football Arena 9",
-                            OwnerId = 12,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 210m,
                             SportType = "Football"
                         },
@@ -1543,7 +361,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Giza, 6th October",
                             Name = "Padel Arena 10",
-                            OwnerId = 13,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 220m,
                             SportType = "Padel"
                         },
@@ -1555,7 +373,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Nasr City",
                             Name = "Tennis Arena 11",
-                            OwnerId = 4,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 230m,
                             SportType = "Tennis"
                         },
@@ -1567,7 +385,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Maadi",
                             Name = "Football Arena 12",
-                            OwnerId = 5,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 240m,
                             SportType = "Football"
                         },
@@ -1579,7 +397,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Zamalek",
                             Name = "Padel Arena 13",
-                            OwnerId = 6,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 250m,
                             SportType = "Padel"
                         },
@@ -1591,7 +409,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Alexandria, Smouha",
                             Name = "Tennis Arena 14",
-                            OwnerId = 7,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 260m,
                             SportType = "Tennis"
                         },
@@ -1603,7 +421,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Giza, 6th October",
                             Name = "Football Arena 15",
-                            OwnerId = 8,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 270m,
                             SportType = "Football"
                         },
@@ -1615,7 +433,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Nasr City",
                             Name = "Padel Arena 16",
-                            OwnerId = 9,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 280m,
                             SportType = "Padel"
                         },
@@ -1627,7 +445,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Maadi",
                             Name = "Tennis Arena 17",
-                            OwnerId = 10,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 290m,
                             SportType = "Tennis"
                         },
@@ -1639,7 +457,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Zamalek",
                             Name = "Football Arena 18",
-                            OwnerId = 11,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 300m,
                             SportType = "Football"
                         },
@@ -1651,7 +469,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Alexandria, Smouha",
                             Name = "Padel Arena 19",
-                            OwnerId = 12,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 310m,
                             SportType = "Padel"
                         },
@@ -1663,7 +481,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Giza, 6th October",
                             Name = "Tennis Arena 20",
-                            OwnerId = 13,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 320m,
                             SportType = "Tennis"
                         },
@@ -1675,7 +493,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Nasr City",
                             Name = "Football Arena 21",
-                            OwnerId = 4,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 330m,
                             SportType = "Football"
                         },
@@ -1687,7 +505,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Maadi",
                             Name = "Padel Arena 22",
-                            OwnerId = 5,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 340m,
                             SportType = "Padel"
                         },
@@ -1699,7 +517,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Zamalek",
                             Name = "Tennis Arena 23",
-                            OwnerId = 6,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 350m,
                             SportType = "Tennis"
                         },
@@ -1711,7 +529,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Alexandria, Smouha",
                             Name = "Football Arena 24",
-                            OwnerId = 7,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 360m,
                             SportType = "Football"
                         },
@@ -1723,7 +541,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Giza, 6th October",
                             Name = "Padel Arena 25",
-                            OwnerId = 8,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 370m,
                             SportType = "Padel"
                         },
@@ -1735,7 +553,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Nasr City",
                             Name = "Tennis Arena 26",
-                            OwnerId = 9,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 380m,
                             SportType = "Tennis"
                         },
@@ -1747,7 +565,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Maadi",
                             Name = "Football Arena 27",
-                            OwnerId = 10,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 390m,
                             SportType = "Football"
                         },
@@ -1759,7 +577,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Zamalek",
                             Name = "Padel Arena 28",
-                            OwnerId = 11,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 400m,
                             SportType = "Padel"
                         },
@@ -1771,7 +589,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Alexandria, Smouha",
                             Name = "Tennis Arena 29",
-                            OwnerId = 12,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 410m,
                             SportType = "Tennis"
                         },
@@ -1783,7 +601,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Giza, 6th October",
                             Name = "Football Arena 30",
-                            OwnerId = 13,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 420m,
                             SportType = "Football"
                         },
@@ -1795,7 +613,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Nasr City",
                             Name = "Padel Arena 31",
-                            OwnerId = 4,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 430m,
                             SportType = "Padel"
                         },
@@ -1807,7 +625,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Maadi",
                             Name = "Tennis Arena 32",
-                            OwnerId = 5,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 440m,
                             SportType = "Tennis"
                         },
@@ -1819,7 +637,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Zamalek",
                             Name = "Football Arena 33",
-                            OwnerId = 6,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 450m,
                             SportType = "Football"
                         },
@@ -1831,7 +649,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Alexandria, Smouha",
                             Name = "Padel Arena 34",
-                            OwnerId = 7,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 460m,
                             SportType = "Padel"
                         },
@@ -1843,7 +661,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Giza, 6th October",
                             Name = "Tennis Arena 35",
-                            OwnerId = 8,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 470m,
                             SportType = "Tennis"
                         },
@@ -1855,7 +673,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Nasr City",
                             Name = "Football Arena 36",
-                            OwnerId = 9,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 480m,
                             SportType = "Football"
                         },
@@ -1867,7 +685,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Maadi",
                             Name = "Padel Arena 37",
-                            OwnerId = 10,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 490m,
                             SportType = "Padel"
                         },
@@ -1879,7 +697,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Cairo, Zamalek",
                             Name = "Tennis Arena 38",
-                            OwnerId = 11,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 500m,
                             SportType = "Tennis"
                         },
@@ -1891,7 +709,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Alexandria, Smouha",
                             Name = "Football Arena 39",
-                            OwnerId = 12,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 510m,
                             SportType = "Football"
                         },
@@ -1903,7 +721,7 @@ namespace Infrastructure.Migrations
                             IsAvailable = true,
                             Location = "Giza, 6th October",
                             Name = "Padel Arena 40",
-                            OwnerId = 13,
+                            OwnerId = "a0000000-0000-4000-8000-000000000001",
                             PricePerHour = 520m,
                             SportType = "Padel"
                         });
@@ -1918,7 +736,6 @@ namespace Infrastructure.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReviewId"));
 
                     b.Property<string>("Comment")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("CreatedAt")
@@ -1927,8 +744,9 @@ namespace Infrastructure.Migrations
                     b.Property<bool>("IsApproved")
                         .HasColumnType("bit");
 
-                    b.Property<int>("PlayerId")
-                        .HasColumnType("int");
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("PlaygroundId")
                         .HasColumnType("int");
@@ -1951,7 +769,7 @@ namespace Infrastructure.Migrations
                             Comment = "Great experience at venue 1. Review #1",
                             CreatedAt = new DateTime(2026, 2, 1, 15, 0, 0, 0, DateTimeKind.Unspecified),
                             IsApproved = true,
-                            PlayerId = 14,
+                            PlayerId = "b0000000-0000-4000-8000-000000000002",
                             PlaygroundId = 1,
                             Rating = 4
                         },
@@ -1961,7 +779,7 @@ namespace Infrastructure.Migrations
                             Comment = "Great experience at venue 2. Review #2",
                             CreatedAt = new DateTime(2026, 2, 2, 15, 0, 0, 0, DateTimeKind.Unspecified),
                             IsApproved = true,
-                            PlayerId = 15,
+                            PlayerId = "b0000000-0000-4000-8000-000000000002",
                             PlaygroundId = 2,
                             Rating = 5
                         },
@@ -1971,7 +789,7 @@ namespace Infrastructure.Migrations
                             Comment = "Great experience at venue 3. Review #3",
                             CreatedAt = new DateTime(2026, 2, 3, 15, 0, 0, 0, DateTimeKind.Unspecified),
                             IsApproved = true,
-                            PlayerId = 16,
+                            PlayerId = "b0000000-0000-4000-8000-000000000002",
                             PlaygroundId = 3,
                             Rating = 3
                         },
@@ -1981,329 +799,16 @@ namespace Infrastructure.Migrations
                             Comment = "Great experience at venue 4. Review #4",
                             CreatedAt = new DateTime(2026, 2, 4, 15, 0, 0, 0, DateTimeKind.Unspecified),
                             IsApproved = true,
-                            PlayerId = 17,
+                            PlayerId = "b0000000-0000-4000-8000-000000000002",
                             PlaygroundId = 4,
                             Rating = 4
-                        },
-                        new
-                        {
-                            ReviewId = 5,
-                            Comment = "Great experience at venue 5. Review #5",
-                            CreatedAt = new DateTime(2026, 2, 5, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 18,
-                            PlaygroundId = 5,
-                            Rating = 5
-                        },
-                        new
-                        {
-                            ReviewId = 6,
-                            Comment = "Great experience at venue 6. Review #6",
-                            CreatedAt = new DateTime(2026, 2, 6, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 19,
-                            PlaygroundId = 6,
-                            Rating = 3
-                        },
-                        new
-                        {
-                            ReviewId = 7,
-                            Comment = "Great experience at venue 7. Review #7",
-                            CreatedAt = new DateTime(2026, 2, 7, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 20,
-                            PlaygroundId = 7,
-                            Rating = 4
-                        },
-                        new
-                        {
-                            ReviewId = 8,
-                            Comment = "Great experience at venue 8. Review #8",
-                            CreatedAt = new DateTime(2026, 2, 8, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 21,
-                            PlaygroundId = 8,
-                            Rating = 5
-                        },
-                        new
-                        {
-                            ReviewId = 9,
-                            Comment = "Great experience at venue 9. Review #9",
-                            CreatedAt = new DateTime(2026, 2, 9, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 22,
-                            PlaygroundId = 9,
-                            Rating = 3
-                        },
-                        new
-                        {
-                            ReviewId = 10,
-                            Comment = "Great experience at venue 10. Review #10",
-                            CreatedAt = new DateTime(2026, 2, 10, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 23,
-                            PlaygroundId = 10,
-                            Rating = 4
-                        },
-                        new
-                        {
-                            ReviewId = 11,
-                            Comment = "Great experience at venue 11. Review #11",
-                            CreatedAt = new DateTime(2026, 2, 11, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 24,
-                            PlaygroundId = 11,
-                            Rating = 5
-                        },
-                        new
-                        {
-                            ReviewId = 12,
-                            Comment = "Great experience at venue 12. Review #12",
-                            CreatedAt = new DateTime(2026, 2, 12, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 25,
-                            PlaygroundId = 12,
-                            Rating = 3
-                        },
-                        new
-                        {
-                            ReviewId = 13,
-                            Comment = "Great experience at venue 13. Review #13",
-                            CreatedAt = new DateTime(2026, 2, 13, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 26,
-                            PlaygroundId = 13,
-                            Rating = 4
-                        },
-                        new
-                        {
-                            ReviewId = 14,
-                            Comment = "Great experience at venue 14. Review #14",
-                            CreatedAt = new DateTime(2026, 2, 14, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 27,
-                            PlaygroundId = 14,
-                            Rating = 5
-                        },
-                        new
-                        {
-                            ReviewId = 15,
-                            Comment = "Great experience at venue 15. Review #15",
-                            CreatedAt = new DateTime(2026, 2, 15, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 28,
-                            PlaygroundId = 15,
-                            Rating = 3
-                        },
-                        new
-                        {
-                            ReviewId = 16,
-                            Comment = "Great experience at venue 1. Review #16",
-                            CreatedAt = new DateTime(2026, 2, 16, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 29,
-                            PlaygroundId = 1,
-                            Rating = 4
-                        },
-                        new
-                        {
-                            ReviewId = 17,
-                            Comment = "Great experience at venue 2. Review #17",
-                            CreatedAt = new DateTime(2026, 2, 17, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 30,
-                            PlaygroundId = 2,
-                            Rating = 5
-                        },
-                        new
-                        {
-                            ReviewId = 18,
-                            Comment = "Great experience at venue 3. Review #18",
-                            CreatedAt = new DateTime(2026, 2, 18, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 31,
-                            PlaygroundId = 3,
-                            Rating = 3
-                        },
-                        new
-                        {
-                            ReviewId = 19,
-                            Comment = "Great experience at venue 4. Review #19",
-                            CreatedAt = new DateTime(2026, 2, 19, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 32,
-                            PlaygroundId = 4,
-                            Rating = 4
-                        },
-                        new
-                        {
-                            ReviewId = 20,
-                            Comment = "Great experience at venue 5. Review #20",
-                            CreatedAt = new DateTime(2026, 2, 20, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 33,
-                            PlaygroundId = 5,
-                            Rating = 5
-                        },
-                        new
-                        {
-                            ReviewId = 21,
-                            Comment = "Great experience at venue 6. Review #21",
-                            CreatedAt = new DateTime(2026, 2, 21, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 34,
-                            PlaygroundId = 6,
-                            Rating = 3
-                        },
-                        new
-                        {
-                            ReviewId = 22,
-                            Comment = "Great experience at venue 7. Review #22",
-                            CreatedAt = new DateTime(2026, 2, 22, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 35,
-                            PlaygroundId = 7,
-                            Rating = 4
-                        },
-                        new
-                        {
-                            ReviewId = 23,
-                            Comment = "Great experience at venue 8. Review #23",
-                            CreatedAt = new DateTime(2026, 2, 23, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 36,
-                            PlaygroundId = 8,
-                            Rating = 5
-                        },
-                        new
-                        {
-                            ReviewId = 24,
-                            Comment = "Great experience at venue 9. Review #24",
-                            CreatedAt = new DateTime(2026, 2, 24, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 37,
-                            PlaygroundId = 9,
-                            Rating = 3
-                        },
-                        new
-                        {
-                            ReviewId = 25,
-                            Comment = "Great experience at venue 10. Review #25",
-                            CreatedAt = new DateTime(2026, 2, 25, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 38,
-                            PlaygroundId = 10,
-                            Rating = 4
-                        },
-                        new
-                        {
-                            ReviewId = 26,
-                            Comment = "Great experience at venue 11. Review #26",
-                            CreatedAt = new DateTime(2026, 2, 26, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 39,
-                            PlaygroundId = 11,
-                            Rating = 5
-                        },
-                        new
-                        {
-                            ReviewId = 27,
-                            Comment = "Great experience at venue 12. Review #27",
-                            CreatedAt = new DateTime(2026, 2, 27, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 40,
-                            PlaygroundId = 12,
-                            Rating = 3
-                        },
-                        new
-                        {
-                            ReviewId = 28,
-                            Comment = "Great experience at venue 13. Review #28",
-                            CreatedAt = new DateTime(2026, 2, 28, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 41,
-                            PlaygroundId = 13,
-                            Rating = 4
-                        },
-                        new
-                        {
-                            ReviewId = 29,
-                            Comment = "Great experience at venue 14. Review #29",
-                            CreatedAt = new DateTime(2026, 2, 1, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 42,
-                            PlaygroundId = 14,
-                            Rating = 5
-                        },
-                        new
-                        {
-                            ReviewId = 30,
-                            Comment = "Great experience at venue 15. Review #30",
-                            CreatedAt = new DateTime(2026, 2, 2, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 43,
-                            PlaygroundId = 15,
-                            Rating = 3
-                        },
-                        new
-                        {
-                            ReviewId = 31,
-                            Comment = "Great experience at venue 1. Review #31",
-                            CreatedAt = new DateTime(2026, 2, 3, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 44,
-                            PlaygroundId = 1,
-                            Rating = 4
-                        },
-                        new
-                        {
-                            ReviewId = 32,
-                            Comment = "Great experience at venue 2. Review #32",
-                            CreatedAt = new DateTime(2026, 2, 4, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 45,
-                            PlaygroundId = 2,
-                            Rating = 5
-                        },
-                        new
-                        {
-                            ReviewId = 33,
-                            Comment = "Great experience at venue 3. Review #33",
-                            CreatedAt = new DateTime(2026, 2, 5, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 46,
-                            PlaygroundId = 3,
-                            Rating = 3
-                        },
-                        new
-                        {
-                            ReviewId = 34,
-                            Comment = "Great experience at venue 4. Review #34",
-                            CreatedAt = new DateTime(2026, 2, 6, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 47,
-                            PlaygroundId = 4,
-                            Rating = 4
-                        },
-                        new
-                        {
-                            ReviewId = 35,
-                            Comment = "Great experience at venue 5. Review #35",
-                            CreatedAt = new DateTime(2026, 2, 7, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            PlayerId = 48,
-                            PlaygroundId = 5,
-                            Rating = 5
                         });
                 });
 
             modelBuilder.Entity("Domain.Entities.User", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
@@ -2386,15 +891,99 @@ namespace Infrastructure.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "a0000000-0000-4000-8000-000000000004",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "b9b61dfc-1d9c-4892-b0a3-4b30cacba22f",
+                            Email = "admin1@sportsx.local",
+                            EmailConfirmed = false,
+                            FirstName = "Admin",
+                            LastName = "User 1",
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAEAACcQAAAAEAdminSeedHash1",
+                            PhoneNumber = "0101000001",
+                            PhoneNumberConfirmed = false,
+                            Role = "Admin",
+                            SecurityStamp = "b7ea2196-b7d8-4fa7-96c6-2f71bbe80348",
+                            TwoFactorEnabled = false
+                        },
+                        new
+                        {
+                            Id = "a0000000-0000-4000-8000-000000000002",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "87ef49eb-f9c5-491b-a18f-2e2735393316",
+                            Email = "owner1@sportsx.local",
+                            EmailConfirmed = false,
+                            FirstName = "Owner",
+                            LastName = "User 1",
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAEAACcQAAAAEOwnerSeedHash1",
+                            PhoneNumber = "0102000001",
+                            PhoneNumberConfirmed = false,
+                            Role = "Owner",
+                            SecurityStamp = "c5866676-d1be-4115-9516-0f6a1d5a4582",
+                            TwoFactorEnabled = false
+                        },
+                        new
+                        {
+                            Id = "a0000000-0000-4000-8000-000000000001",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "b9b61dfc-1d9c-4892-b0a3-4b30cacba22f",
+                            Email = "owner2@sportsx.local",
+                            EmailConfirmed = false,
+                            FirstName = "Owner",
+                            LastName = "User 2",
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAEAACcQAAAAEOwnerSeedHash2",
+                            PhoneNumber = "0102000002",
+                            PhoneNumberConfirmed = false,
+                            Role = "Owner",
+                            SecurityStamp = "535d588e-46cc-4b2d-be43-49ad81208a04",
+                            TwoFactorEnabled = false
+                        },
+                        new
+                        {
+                            Id = "b0000000-0000-4000-8000-000000000001",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "77d8c44c-a704-4018-821d-43753e318d36",
+                            Email = "player1@sportsx.local",
+                            EmailConfirmed = false,
+                            FirstName = "Player User 1",
+                            LastName = "Player User 1",
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAEAACcQAAAAEPlayerSeedHash1",
+                            PhoneNumber = "0103000001",
+                            PhoneNumberConfirmed = false,
+                            Role = "Player",
+                            SecurityStamp = "ae691424-69e7-4fab-93a0-6d8318f56ab6",
+                            TwoFactorEnabled = false
+                        },
+                        new
+                        {
+                            Id = "b0000000-0000-4000-8000-000000000002",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "aac14a0d-5ad5-4cdf-93d3-e8b5442745e9",
+                            Email = "player2@sportsx.local",
+                            EmailConfirmed = false,
+                            FirstName = "Player User 2",
+                            LastName = "Player User 2",
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAEAACcQAAAAEPlayerSeedHash1",
+                            PhoneNumber = "0103000001",
+                            PhoneNumberConfirmed = false,
+                            Role = "Player",
+                            SecurityStamp = "76e90434-3467-47e8-9a7d-21f41a1a1f34",
+                            TwoFactorEnabled = false
+                        });
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<int>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
@@ -2420,28 +1009,28 @@ namespace Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = "a0000000-0000-4000-8000-000000000001",
                             ConcurrencyStamp = "a1b2c3d4-0000-0000-0000-000000000001",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = 2,
+                            Id = "a0000000-0000-4000-8000-000000000002",
                             ConcurrencyStamp = "a1b2c3d4-0000-0000-0000-000000000002",
                             Name = "Owner",
                             NormalizedName = "OWNER"
                         },
                         new
                         {
-                            Id = 3,
+                            Id = "a0000000-0000-4000-8000-000000000003",
                             ConcurrencyStamp = "a1b2c3d4-0000-0000-0000-000000000003",
                             Name = "Player",
                             NormalizedName = "PLAYER"
                         });
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -2455,8 +1044,9 @@ namespace Infrastructure.Migrations
                     b.Property<string>("ClaimValue")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("RoleId")
-                        .HasColumnType("int");
+                    b.Property<string>("RoleId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
@@ -2465,7 +1055,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("AspNetRoleClaims", (string)null);
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -2479,8 +1069,9 @@ namespace Infrastructure.Migrations
                     b.Property<string>("ClaimValue")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
@@ -2489,7 +1080,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("AspNetUserClaims", (string)null);
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
                     b.Property<string>("LoginProvider")
                         .HasColumnType("nvarchar(450)");
@@ -2500,8 +1091,9 @@ namespace Infrastructure.Migrations
                     b.Property<string>("ProviderDisplayName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("LoginProvider", "ProviderKey");
 
@@ -2510,13 +1102,13 @@ namespace Infrastructure.Migrations
                     b.ToTable("AspNetUserLogins", (string)null);
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<int>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
                 {
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
 
-                    b.Property<int>("RoleId")
-                        .HasColumnType("int");
+                    b.Property<string>("RoleId")
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("UserId", "RoleId");
 
@@ -2525,10 +1117,10 @@ namespace Infrastructure.Migrations
                     b.ToTable("AspNetUserRoles", (string)null);
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("LoginProvider")
                         .HasColumnType("nvarchar(450)");
@@ -2566,9 +1158,9 @@ namespace Infrastructure.Migrations
             modelBuilder.Entity("Domain.Entities.Payment", b =>
                 {
                     b.HasOne("Domain.Entities.Booking", "Booking")
-                        .WithOne("Payment")
-                        .HasForeignKey("Domain.Entities.Payment", "BookingId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .WithMany("Payments")
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Booking");
@@ -2604,16 +1196,16 @@ namespace Infrastructure.Migrations
                     b.Navigation("Playground");
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<int>", null)
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
                     b.HasOne("Domain.Entities.User", null)
                         .WithMany()
@@ -2622,7 +1214,7 @@ namespace Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
                     b.HasOne("Domain.Entities.User", null)
                         .WithMany()
@@ -2631,9 +1223,9 @@ namespace Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<int>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<int>", null)
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -2646,7 +1238,7 @@ namespace Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
                     b.HasOne("Domain.Entities.User", null)
                         .WithMany()
@@ -2657,7 +1249,7 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Booking", b =>
                 {
-                    b.Navigation("Payment");
+                    b.Navigation("Payments");
                 });
 
             modelBuilder.Entity("Domain.Entities.Playground", b =>

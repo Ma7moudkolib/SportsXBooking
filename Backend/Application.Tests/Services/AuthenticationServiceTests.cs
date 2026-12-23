@@ -37,7 +37,6 @@ namespace Application.Tests.Services
                 _repositoryManagerMock.Object,
                 _userManagerMock.Object,
                 _loggerManagerMock.Object,
-                _mapperMock.Object,
                 _configurationMock.Object);
         }
 

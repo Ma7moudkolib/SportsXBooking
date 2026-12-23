@@ -17,19 +17,17 @@ namespace Application.Services
     public sealed class AuthenticationService : IAuthenticationService
     {
         private readonly ILoggerManager _loggerManager;
-        private readonly IMapper _mapper;
         private readonly IConfiguration _configuration;
         private readonly IRepositoryManager _repositoryManager;
         private readonly UserManager<User> _userManager;
 
         public AuthenticationService(IRepositoryManager repositoryManager,
             UserManager<User> userManager, ILoggerManager loggerManager,
-            IMapper mapper, IConfiguration configuration)
+             IConfiguration configuration)
         {
             _repositoryManager = repositoryManager;
             _configuration = configuration;
             _loggerManager = loggerManager;
-            _mapper = mapper;
             _userManager = userManager;
         }
         // player1@sportsx.local
@@ -85,7 +83,7 @@ namespace Application.Services
             var token = CreateToken(existingUser);
             var userDto = new GetUserDto
             {
-                Id = existingUser.Id,
+                UserId = existingUser.Id,
                 FirstName = existingUser.FirstName,
                 LastName = existingUser.LastName,
                 Email = existingUser.Email!,

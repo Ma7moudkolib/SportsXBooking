@@ -2,11 +2,14 @@
 using Application.ServiceInterfaces;
 using AutoMapper;
 using Domain.Entities;
+using Domain.Enums;
 using Domain.Exceptions;
 using Domain.ServicesInerface;
 using Infrastructure.Repositories;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Options;
 using System.Collections.Concurrent;
+using System.Net.NetworkInformation;
 
 namespace Application.Services
 {
@@ -16,13 +19,18 @@ namespace Application.Services
         private readonly IMapper _mapper;
         private readonly IPaymentGateway _gateway;
         private readonly IMemoryCache _cache;
+        private readonly ICurrentUserService _currentUser;
         private static readonly ConcurrentDictionary<string, SemaphoreSlim> Locks = new();
-        public PaymentService(IRepositoryManager repositoryManager,IPaymentGateway gateway,IMemoryCache cache ,IMapper mapper)
+        private readonly IOptions<PaymentOptions> options;
+        public PaymentService(IRepositoryManager repositoryManager,ICurrentUserService currentUser,
+            IPaymentGateway gateway,IOptions<PaymentOptions> options,IMemoryCache cache ,IMapper mapper)
         {
             _mapper = mapper;
             _repositoryManager = repositoryManager;
             _gateway = gateway;
             _cache = cache;
+            _currentUser = currentUser;
+            this.options = options;
         }
 
         public async Task<GetPaymentDto> GetPaymentByBookingIdAsync(int bookingId, bool trackChanges)
@@ -37,20 +45,23 @@ namespace Application.Services
         }
         public async Task<PayPalOrderResult> CreatePaymentAsync(int bookingId, CancellationToken ct)
         {
-            var booking = await _repositoryManager.Booking.GetBookingByIdAsync(bookingId, false)
-                ?? throw new NotFoundException($"Booking {bookingId} not found");
+            var booking = await GetOwnedPendingBookingAsync(bookingId, ct);
 
-            var order = await _gateway.CreateOrderAsync(
-                booking.TotalPrice, "USD", $"booking-{bookingId}", ct);
-            var payment = new Payment
+            var usd = Math.Round(booking.TotalPrice / options.Value.EgpPerUsd, 2, MidpointRounding.AwayFromZero);
+            var order = await _gateway.CreateOrderAsync(usd, options.Value.ProviderCurrency, $"booking-{bookingId}", ct);
+
+            await _repositoryManager.Payment.CancelPendingByBookingAsync(bookingId, ct); // stale attempts
+            _repositoryManager.Payment.AddAsync(new Payment
             {
                 BookingId = bookingId,
+                Method = PaymentMethod.PayPal,
                 Amount = booking.TotalPrice,
+                Currency = "EGP",
+                ProviderAmount = usd,
+                ProviderCurrency = options.Value.ProviderCurrency,
                 ProviderOrderId = order.OrderId
-            };
-            _repositoryManager.Payment.AddAsync(payment,ct);
+            }, ct);
             await _repositoryManager.SaveChangesAsync(ct);
-
             return order;
         }
 
@@ -103,6 +114,38 @@ namespace Application.Services
             {
                 gate.Release();
             }
+        }
+        public async Task PayCashAsync(int bookingId, CancellationToken ct)
+        {
+            var booking = await GetOwnedPendingBookingAsync(bookingId, ct);
+
+            await _repositoryManager.BeginTransactionAsync(ct);
+            try
+            {
+                await _repositoryManager.Payment.CancelPendingByBookingAsync(bookingId, ct);
+                _repositoryManager.Payment.AddAsync(new Payment
+                {
+                    BookingId = bookingId,
+                    Method = PaymentMethod.Cash,
+                    Amount = booking.TotalPrice,
+                    Currency = "EGP"
+                },ct);
+                booking.RequestCashApproval();
+                await _repositoryManager.CommitAsync(ct);
+            }
+            catch { await _repositoryManager.RollbackAsync(ct); throw; }
+        }
+
+        private async Task<Booking> GetOwnedPendingBookingAsync(int bookingId, CancellationToken ct)
+        {
+            var booking = await _repositoryManager.Booking.GetBookingByIdAsync(bookingId, false)
+                ?? throw new NotFoundException($"Booking {bookingId} not found");
+            if (booking.PlayerId != _currentUser.GetRequiredUserId()) throw new ForbiddenException("Not Author");
+            if (booking.Status != BookingStatus.Pending)
+                throw new ConflictException("This booking is not awaiting payment.");
+            if (booking.ExpiresAt <= DateTime.UtcNow.TimeOfDay)
+                throw new ConflictException("This booking has expired.");
+            return booking;
         }
     }
 }

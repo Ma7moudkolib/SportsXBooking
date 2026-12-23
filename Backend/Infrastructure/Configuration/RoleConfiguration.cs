@@ -9,28 +9,28 @@ using System.Threading.Tasks;
 
 namespace Infrastructure.Configuration
 {
-    internal class RoleConfiguration : IEntityTypeConfiguration<IdentityRole<int>>
+    internal class RoleConfiguration : IEntityTypeConfiguration<IdentityRole>
     {
-        public void Configure(EntityTypeBuilder<IdentityRole<int>> builder)
+        public void Configure(EntityTypeBuilder<IdentityRole> builder)
         {
             builder.HasData(
-                new IdentityRole<int>
+                new IdentityRole
                 {
-                    Id = 1,
+                    Id = "a0000000-0000-4000-8000-000000000001",
                     Name = "Admin",
                     NormalizedName = "ADMIN",
                     ConcurrencyStamp = "a1b2c3d4-0000-0000-0000-000000000001"
                 },
-                new IdentityRole<int>
+                new IdentityRole
                 {
-                    Id = 2,
+                    Id = "a0000000-0000-4000-8000-000000000002",
                     Name = "Owner",
                     NormalizedName = "OWNER",
                     ConcurrencyStamp = "a1b2c3d4-0000-0000-0000-000000000002"
                 },
-                new IdentityRole<int>
+                new IdentityRole
                 {
-                    Id = 3,
+                    Id = "a0000000-0000-4000-8000-000000000003",
                     Name = "Player",
                     NormalizedName = "PLAYER",
                     ConcurrencyStamp = "a1b2c3d4-0000-0000-0000-000000000003"

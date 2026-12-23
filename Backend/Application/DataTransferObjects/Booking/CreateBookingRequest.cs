@@ -2,7 +2,7 @@
 
 namespace Application.DataTransferObjects.Booking
 {
-    public class CreatePlaygroundBookingDto
+    public class CreateBookingRequest
     {
         public int PlaygroundId { get; init; }
         public DateTime BookingDate { get; init; }

@@ -1,11 +1,9 @@
-﻿using Application.DataTransferObjects;
-using Application.DataTransferObjects.Booking;
+﻿using Application.DataTransferObjects.Booking;
 using Application.ServiceInterfaces;
 using Domain.ErrorModel;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 
 namespace Presentation.Controllers
 {
@@ -14,8 +12,8 @@ namespace Presentation.Controllers
     public class BookingsController : ControllerBase
     {
         private readonly IServiceManager _serviceManager;
-        private readonly IValidator<CreatePlaygroundBookingDto> _createBookingValidator;
-        public BookingsController(IServiceManager serviceManager , IValidator<CreatePlaygroundBookingDto> validator)
+        private readonly IValidator<CreateBookingRequest> _createBookingValidator;
+        public BookingsController(IServiceManager serviceManager , IValidator<CreateBookingRequest> validator)
         {
             _serviceManager = serviceManager;
             _createBookingValidator = validator;
@@ -36,9 +34,10 @@ namespace Presentation.Controllers
             var booking = await _serviceManager.Booking.GetBookingByIdAsync(id, trackChanges: false);
             return Ok(booking);
         }
+
         [HttpPost]
         [Authorize(Roles = "Player,Owenr,Admin")]
-        public async Task<IActionResult> CreateBooking([FromBody] CreatePlaygroundBookingDto createBooking)
+        public async Task<IActionResult> CreateBooking([FromBody] CreateBookingRequest createBooking)
         {
             var validationResult = await _createBookingValidator.ValidateAsync(createBooking);
             if (!validationResult.IsValid)
@@ -52,6 +51,7 @@ namespace Presentation.Controllers
                 return BadRequest(new ErrorDetails { StatusCode = 400, Message = booking.Message });
             return Created($"api/booking", booking);
         }
+
         [HttpPut("{bookingId}/cancel")]
         public async Task<IActionResult> CancelBooking(int bookingId)
         {
@@ -61,26 +61,11 @@ namespace Presentation.Controllers
             return NoContent();
         }
 
-        [HttpGet("owenr/analytics")]
-        [Authorize(Roles = "Owner,Admin")]
-        public async Task<IActionResult> GetOwnerAnalytics()
-        {
-           // var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            var analytics = await _serviceManager.Booking.GetBookingAnalyticsByOwnerIdAsync();
-            return Ok(analytics);
-        }
-
         [HttpGet("owner")]
         [Authorize(Roles = "Owner,Admin")]
         public async Task<IActionResult> GetOwnerBookings()
         {
-            //var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            //var filters = new OwnerBookingQueryParams
-            //{
-            //    PlaygroundId = playgroundId,
-            //    Status = status,
-            //    Date = date
-            //};
+          
             var bookings = await _serviceManager.Booking.GetBookings(trackChanges: false);
             if(bookings == null || !bookings.Any())
                 return NotFound(new ErrorDetails { StatusCode = 404, Message = "No bookings found for the specified owner." });
@@ -92,7 +77,6 @@ namespace Presentation.Controllers
         [Authorize(Roles = "Owner,Admin")]
         public async Task<IActionResult> GetOwnerBookingDetails(int bookingId)
         {
-           // var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var booking = await _serviceManager.Booking.GetOwnerBookingDetailsAsync(bookingId, trackChanges: false);
             if (booking is null)
                 return NotFound(new ErrorDetails { StatusCode = 404, Message = "Booking not found." });
@@ -104,12 +88,12 @@ namespace Presentation.Controllers
         [Authorize(Roles = "Owner,Admin")]
         public async Task<IActionResult> ConfirmBooking(int bookingId)
         {
-           // var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            var result = await _serviceManager.Booking.ConfirmBookingAsync( bookingId);
+            var result = await _serviceManager.Booking.ConfirmBookingAsync(bookingId);
             if(!result.Success)
                 return BadRequest(new ErrorDetails { StatusCode = 400, Message = result.Message });
             return NoContent();
         }
+
         [HttpGet("player")]
         [Authorize(Roles = "Player,Admin")]
         public async Task<IActionResult> GetBookingsByPlayer()
@@ -119,5 +103,15 @@ namespace Presentation.Controllers
                 return NotFound(new ErrorDetails { StatusCode = 404, Message = "No bookings found for the specified player." });
             return Ok(bookings);
         }
+
+        [HttpPost("{id:int}/approve")]
+        [Authorize(Roles = "Owner")]   // use your real role name
+        public async Task<IActionResult> Approve(int id, CancellationToken ct)
+        { await _serviceManager.Booking.ApproveAsync(id, ct); return NoContent(); }
+
+        [HttpPost("{id:int}/reject")]
+        [Authorize(Roles = "Owner")]
+        public async Task<IActionResult> Reject(int id, CancellationToken ct)
+        { await _serviceManager.Booking.RejectAsync(id, ct); return NoContent(); }
     }
 }

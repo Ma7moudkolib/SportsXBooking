@@ -19,13 +19,13 @@ namespace Application.Services
             _mapper = mapper;
         }
 
-        public async Task<ServiceResponse> DeleteUserAsync(int id, bool trackChanges)
+        public async Task<ServiceResponse> DeleteUserAsync(string UserId, bool trackChanges)
         {
-            var user = await _repositoryManager.User.GetUser(id, trackChanges);
+            var user = await _repositoryManager.User.GetUser(UserId, trackChanges);
             if (user is null)
                 return new ServiceResponse(false, "No user found");
             _repositoryManager.User.DeleteUser(user);
-            await _repositoryManager.SaveAsync();
+            await _repositoryManager.SaveChangesAsync();
             return new ServiceResponse(true, "User deleted successfully");
         }
 
@@ -40,13 +40,13 @@ namespace Application.Services
             return usersDto;
         }
 
-        public async Task<ServiceResponse> UpdateUserAsync(int id, UpdateUserDto updateUser, bool trackChanges)
+        public async Task<ServiceResponse> UpdateUserAsync(string UserId, UpdateUserDto updateUser, bool trackChanges)
         {
-            var userEntity = await _repositoryManager.User.GetUser(id, trackChanges);
+            var userEntity = await _repositoryManager.User.GetUser(UserId, trackChanges);
             if (userEntity is null)
                 return new ServiceResponse(false, "No user found");
             _mapper.Map(updateUser, userEntity);
-            await _repositoryManager.SaveAsync();
+            await _repositoryManager.SaveChangesAsync();
             return new ServiceResponse(true, "User updated successfully");
         }
     }

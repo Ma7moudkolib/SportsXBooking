@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace Application.Services
 {
@@ -23,15 +24,16 @@ namespace Application.Services
 
         public ServiceManager(IRepositoryManager repositoryManager,UserManager<User> userManager
             , IMapper mapper,ILoggerManager logger,IFileStorage fileStorage 
-            ,IConfiguration configuration,IHttpContextAccessor httpContextAccessor,IPaymentGateway paymentGateway,IMemoryCache cache)
+            ,IConfiguration configuration,IHttpContextAccessor httpContextAccessor,
+            IPaymentGateway paymentGateway,IOptions<PaymentOptions> options,IMemoryCache cache)
         {
             _currentUserService = new Lazy<ICurrentUserService>(() => new CurrentUserService(httpContextAccessor));
             _userService = new Lazy<IUserService>(() => new UserService(repositoryManager, mapper));
             _playgroundService = new Lazy<IPlaygroundService>(() => new PlaygroundService(repositoryManager, mapper,fileStorage));
             _bookingService = new Lazy<IBookingService>(() => new BookingService(repositoryManager, CurrentUser, mapper));
             _reviewService = new Lazy<IReviewService>(() => new ReviewService(repositoryManager, CurrentUser, mapper));
-            _paymentService = new Lazy<IPaymentService>(() => new PaymentService(repositoryManager,paymentGateway,cache ,mapper));
-            _authenticationService = new Lazy<IAuthenticationService>(() => new AuthenticationService(repositoryManager, userManager, logger, mapper,configuration));
+            _paymentService = new Lazy<IPaymentService>(() => new PaymentService(repositoryManager,CurrentUser,paymentGateway,options,cache ,mapper));
+            _authenticationService = new Lazy<IAuthenticationService>(() => new AuthenticationService(repositoryManager, userManager, logger,configuration));
             
 
         }

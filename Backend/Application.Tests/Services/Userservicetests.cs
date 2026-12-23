@@ -35,14 +35,14 @@ namespace Application.Tests.Services
         public async Task DeleteUserAsync_WithValidId_ShouldDeleteUser()
         {
             // Arrange
-            int userId = 1;
+            var userId = new Guid("11111111-1111-1111-1111-111111111111").ToString();
             var user = _fixture.Create<User>();
 
             _repositoryManagerMock.Setup(r => r.User.GetUser(userId, true))
                 .ReturnsAsync(user);
 
-            _repositoryManagerMock.Setup(r => r.SaveAsync())
-                .Returns(Task.CompletedTask);
+            _repositoryManagerMock.Setup(r => r.SaveChangesAsync(CancellationToken.None))
+                .ReturnsAsync(1);
 
             // Act
             var result = await _sut.DeleteUserAsync(userId, true);
@@ -51,14 +51,14 @@ namespace Application.Tests.Services
             Assert.True(result.Success);
             Assert.Equal("User deleted successfully", result.Message);
             _repositoryManagerMock.Verify(r => r.User.DeleteUser(user), Times.Once);
-            _repositoryManagerMock.Verify(r => r.SaveAsync(), Times.Once);
+            _repositoryManagerMock.Verify(r => r.SaveChangesAsync(CancellationToken.None), Times.Once);
         }
 
         [Fact]
         public async Task DeleteUserAsync_WithInvalidId_ShouldReturnFailure()
         {
             // Arrange
-            int userId = 999;
+            var userId = new Guid("11111111-1111-1111-1111-111111111111").ToString();
 
             _repositoryManagerMock.Setup(r => r.User.GetUser(userId, true))
                 .ReturnsAsync((User)null);
@@ -157,7 +157,7 @@ namespace Application.Tests.Services
         public async Task UpdateUserAsync_WithValidData_ShouldUpdateUser()
         {
             // Arrange
-            int userId = 1;
+            var userId = new Guid("11111111-1111-1111-1111-111111111111").ToString();
             var updateUserDto = _fixture.Create<UpdateUserDto>();
             var userEntity = _fixture.Create<User>();
 
@@ -167,8 +167,8 @@ namespace Application.Tests.Services
             _mapperMock.Setup(m => m.Map(updateUserDto, userEntity))
                 .Returns(userEntity);
 
-            _repositoryManagerMock.Setup(r => r.SaveAsync())
-                .Returns(Task.CompletedTask);
+            _repositoryManagerMock.Setup(r => r.SaveChangesAsync(CancellationToken.None))
+                .ReturnsAsync(1);
 
             // Act
             var result = await _sut.UpdateUserAsync(userId, updateUserDto, true);
@@ -176,14 +176,14 @@ namespace Application.Tests.Services
             // Assert
             Assert.True(result.Success);
             Assert.Equal("User updated successfully", result.Message);
-            _repositoryManagerMock.Verify(r => r.SaveAsync(), Times.Once);
+            _repositoryManagerMock.Verify(r => r.SaveChangesAsync(CancellationToken.None), Times.Once);
         }
 
         [Fact]
         public async Task UpdateUserAsync_WithInvalidId_ShouldReturnFailure()
         {
             // Arrange
-            int userId = 999;
+            var userId = new Guid("11111111-1111-1111-1111-111111111111").ToString();
             var updateUserDto = _fixture.Create<UpdateUserDto>();
 
             _repositoryManagerMock.Setup(r => r.User.GetUser(userId, true))
@@ -195,7 +195,7 @@ namespace Application.Tests.Services
             // Assert
             Assert.False(result.Success);
             Assert.Equal("No user found", result.Message);
-            _repositoryManagerMock.Verify(r => r.SaveAsync(), Times.Never);
+            _repositoryManagerMock.Verify(r => r.SaveChangesAsync(CancellationToken.None), Times.Never);
         }
 
         #endregion

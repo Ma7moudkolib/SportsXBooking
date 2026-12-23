@@ -39,5 +39,11 @@ namespace Presentation.Controllers
                 ? Ok(new CaptureResponse(true, "Payment completed"))
                 : BadRequest(new CaptureResponse(false, "Payment was not completed"));
         }
+        [HttpPost("bookings/{bookingId:int}/pay-cash")]
+        public async Task<IActionResult> PayCash(int bookingId, CancellationToken ct)
+        {
+            await _serviceManager.Payment.PayCashAsync(bookingId, ct);
+            return NoContent();
+        }
     }
 }

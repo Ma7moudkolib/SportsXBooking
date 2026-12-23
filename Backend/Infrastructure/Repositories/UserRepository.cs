@@ -19,7 +19,7 @@ namespace Infrastructure.Repositories
         public Task<User> GetByEmailAsync(string email, bool trackChanges) =>
             FindByCondition(u => u.Email == email, trackChanges).SingleOrDefaultAsync()!;
 
-        public async Task<User> GetUser(int userId, bool trackChanges)
+        public async Task<User?> GetUser(string userId, bool trackChanges)
             => await FindByCondition(u => u.Id == userId, trackChanges)
             .SingleOrDefaultAsync()!;
 

@@ -18,7 +18,7 @@ namespace Application.Services
 
         public bool IsAuthenticated => User?.Identity?.IsAuthenticated == true;
 
-        public int? UserId
+        public string? UserId
         {
             get
             {
@@ -32,13 +32,12 @@ namespace Application.Services
                 if (string.IsNullOrWhiteSpace(rawUserId))
                     return null;
 
-                return int.TryParse(rawUserId, out int parsedUserId)
-                    ? parsedUserId
-                    : null;
+                 return rawUserId.Trim();
+                
             }
         }
 
-        public int GetRequiredUserId()
+        public string GetRequiredUserId()
         {
             return UserId ?? throw new UnauthorizedAccessException("Authenticated user ID claim is missing or invalid.");
         }

@@ -9,7 +9,7 @@ namespace Infrastructure.Configuration
         public void Configure(EntityTypeBuilder<Payment> b)
         {
             b.ToTable("Payments");
-            b.HasKey(x => x.Id);
+            b.HasKey(x => x.PaymentId);
 
             b.Property(x => x.Amount).HasPrecision(18, 2);
             b.Property(x => x.Currency).HasMaxLength(3).IsRequired();
@@ -20,13 +20,16 @@ namespace Infrastructure.Configuration
             b.Property(x => x.Status).HasConversion<string>().HasMaxLength(20);
             b.Property(x => x.RawResponse).HasColumnType("nvarchar(max)");
 
-            b.HasIndex(x => x.ProviderOrderId).IsUnique();
+            b.HasIndex(x => x.ProviderOrderId).IsUnique().HasFilter("[ProviderOrderId] IS NOT NULL");
             b.HasIndex(x => x.BookingId);
 
             b.HasOne(x => x.Booking)
              .WithMany(x => x.Payments)
              .HasForeignKey(x => x.BookingId)
              .OnDelete(DeleteBehavior.Restrict);
+            b.Property(x => x.Method).HasConversion<string>().HasMaxLength(20);
+            b.Property(x => x.ProviderAmount).HasPrecision(18, 2);
+            b.Property(x => x.ProviderCurrency).HasMaxLength(3);
 
             #region old seeding data for payment 
             //builder.HasData(

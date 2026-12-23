@@ -3,17 +3,11 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Domain.Entities
 {
-    public class User : IdentityUser<int>
+    public class User : IdentityUser
     {
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-        //[Required, EmailAddress, MaxLength(100)]
-        //public string Email { get; set; }
-        //public string Phone { get; set; }
-        //[Required]
-        //public string PasswordHash { get; set; }
-        [Required, MaxLength(20)]
-        public string Role { get; set; } // Player, Owner, Admin
+        public string FirstName { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;
+        public string Role { get; set; } = Roles.Player;
 
         // Navigation
         public ICollection<Playground> Playgrounds { get; set; } = new List<Playground>();
