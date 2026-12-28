@@ -52,5 +52,23 @@ export const routes: Routes = [
     path: '**',
     redirectTo: '',
     pathMatch: 'full'
-  }
+  },
+  {
+  path: 'bookings/:id/checkout',
+  canActivate: [authGuard],
+  loadComponent: () => import('../app/features/payment/checkout/checkout')
+    .then(m => m.Checkout)
+},
+{
+  path: 'payment/success',
+  canActivate: [authGuard],
+  loadComponent: () => import('../app/features/payment/success/payment-success.component')
+    .then(m => m.PaymentSuccessComponent)
+},
+{
+  path: 'payment/cancel',
+  canActivate: [authGuard],
+  loadComponent: () => import('../app/features/payment/cancel/payment-cancel.component')
+    .then(m => m.PaymentCancelComponent)
+},
 ];
