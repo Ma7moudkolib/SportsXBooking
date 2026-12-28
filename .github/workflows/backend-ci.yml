@@ -20,4 +20,4 @@ jobs:
       - name: Build
         run: dotnet build Backend/SportsXBooking.sln --no-restore --configuration Release
       - name: Test
-        run: dotnet test Backend/SportsXBooking.sln --no-build --configuration Release --verbosity normal
+        run: dotnet test Backend/SportsXBooking.sln --no-build --verbosity normal
