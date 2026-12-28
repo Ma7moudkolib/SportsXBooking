@@ -25,6 +25,16 @@
     --radius-full: 9999px;
     --shadow-ambient: 0 20px 40px rgba(11, 19, 43, 0.12);
     --shadow-float: 0 12px 28px rgba(11, 19, 43, 0.18);
+    --pay-surface: var(--color-surface, #ffffff);
+    --pay-surface-alt: var(--color-surface-alt, #f9fafb);
+    --pay-border: var(--color-border, #e5e7eb);
+    --pay-text: var(--color-text, #111827);
+    --pay-muted: var(--color-text-muted, #6b7280);
+    --pay-primary: var(--color-primary-fixed, #16a34a);
+    --pay-success: #16a34a;
+    --pay-danger: #dc2626;
+    --pay-warning: #d97706;
+    --pay-radius: 14px;
   }
 
   * {
@@ -343,4 +353,13 @@
   .star.filled {
     @apply text-accent;
   }
+  @media (prefers-color-scheme: dark) {
+  :root {
+    --pay-surface: var(--color-surface, #1f2937);
+    --pay-surface-alt: var(--color-surface-alt, #111827);
+    --pay-border: var(--color-border, #374151);
+    --pay-text: var(--color-text, #f9fafb);
+    --pay-muted: var(--color-text-muted, #9ca3af);
+  }
+}
 }
