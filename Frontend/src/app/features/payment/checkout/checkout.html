@@ -1,0 +1,103 @@
+<section class="checkout">
+  @if (booking(); as b) {
+
+    @if (cashSubmitted()) {
+      <div class="checkout-card checkout-state">
+        <div class="state-icon state-icon--pending">⏳</div>
+        <h2 class="checkout-title">Request sent</h2>
+        <p class="muted">The venue owner needs to approve your booking. You'll see its status in My Bookings.</p>
+        <a class="pay-link" routerLink="/my-bookings">Go to My Bookings</a>
+      </div>
+
+    } @else if (b.status !== 'Pending') {
+      <div class="checkout-card checkout-state">
+        <h2 class="checkout-title">Nothing to pay</h2>
+        <p class="muted">This booking is <strong>{{ b.status }}</strong>.</p>
+        <a class="pay-link" routerLink="/my-bookings">Back to My Bookings</a>
+      </div>
+
+    } @else if (expired()) {
+      <div class="checkout-card checkout-state">
+        <h2 class="checkout-title">Booking expired</h2>
+        <p class="muted">The time slot was released. Please create a new booking.</p>
+        <a class="pay-link" routerLink="/my-bookings">Back to My Bookings</a>
+      </div>
+
+    } @else {
+      <div class="checkout-card">
+        <header class="checkout-header">
+          <h2 class="checkout-title">Checkout</h2>
+          <span class="timer" [class.timer--urgent]="urgent()" role="timer" aria-live="off">
+            Expires in {{ countdown() }}
+          </span>
+        </header>
+
+        <dl class="summary">
+          <div class="summary__row"><dt>Playground</dt><dd>{{ b.playgroundName }}</dd></div>
+          <div class="summary__row"><dt>Date</dt><dd>{{ b.startTime | date: 'EEE, d MMM y' }}</dd></div>
+          <div class="summary__row">
+            <dt>Time</dt>
+            <dd>{{ b.startTime | date: 'h:mm a' }} – {{ b.endTime | date: 'h:mm a' }}</dd>
+          </div>
+          <div class="summary__row summary__row--total">
+            <dt>Total</dt><dd>{{ b.totalPrice | number: '1.0-2' }} EGP</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="checkout-card">
+        <fieldset class="pay-methods">
+          <legend class="pay-methods__legend">Payment method</legend>
+
+          <label class="pay-method" [class.pay-method--selected]="method() === 'paypal'">
+            <input type="radio" name="method" value="paypal"
+                   [checked]="method() === 'paypal'" (change)="method.set('paypal')" />
+            <span class="pay-method__body">
+              <span class="pay-method__title">PayPal</span>
+              <span class="pay-method__desc">
+                Pay online now and your booking is confirmed instantly.
+                You'll be charged in USD at PayPal's checkout.
+              </span>
+            </span>
+          </label>
+
+          <label class="pay-method" [class.pay-method--selected]="method() === 'cash'">
+            <input type="radio" name="method" value="cash"
+                   [checked]="method() === 'cash'" (change)="method.set('cash')" />
+            <span class="pay-method__body">
+              <span class="pay-method__title">Cash at the venue</span>
+              <span class="pay-method__desc">
+                Pay when you arrive. The venue owner must approve your request first.
+              </span>
+            </span>
+          </label>
+        </fieldset>
+
+        @if (method() === 'cash') {
+          <p class="pay-notice">
+            Your slot stays held while the owner reviews your request, but it isn't confirmed until they approve it.
+          </p>
+        }
+
+        @if (error()) { <p class="pay-error" role="alert">{{ error() }}</p> }
+
+        <button type="button" class="pay-submit" (click)="pay()" [disabled]="processing()">
+          @if (processing()) {
+            <span class="pay-submit__spinner" aria-hidden="true"></span>
+            {{ method() === 'paypal' ? 'Redirecting to PayPal…' : 'Sending request…' }}
+          } @else {
+            {{ method() === 'paypal' ? 'Pay with PayPal' : 'Request booking (pay at venue)' }}
+          }
+        </button>
+      </div>
+    }
+
+  } @else if (loading()) {
+    <div class="checkout-card checkout-state"><p class="muted">Loading booking…</p></div>
+  } @else {
+    <div class="checkout-card checkout-state">
+      <p class="pay-error">{{ error() ?? 'Booking not found.' }}</p>
+      <a class="pay-link" routerLink="/my-bookings">Back to My Bookings</a>
+    </div>
+  }
+</section>

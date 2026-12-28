@@ -1,0 +1,162 @@
+.checkout {
+  max-width: 560px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.checkout-card {
+  background: var(--pay-surface);
+  border: 1px solid var(--pay-border);
+  border-radius: var(--pay-radius);
+  padding: 1.5rem;
+  color: var(--pay-text);
+}
+
+.checkout-state { text-align: center; display: grid; gap: .75rem; justify-items: center; }
+.checkout-title { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.muted { margin: 0; color: var(--pay-muted); }
+
+.checkout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.timer {
+  font-size: .8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  color: var(--pay-warning);
+  background: color-mix(in srgb, var(--pay-warning) 12%, transparent);
+}
+.timer--urgent {
+  color: var(--pay-danger);
+  background: color-mix(in srgb, var(--pay-danger) 12%, transparent);
+}
+
+/* Summary */
+.summary { margin: 0; display: grid; gap: .625rem; }
+.summary__row { display: flex; justify-content: space-between; gap: 1rem; }
+.summary__row dt { color: var(--pay-muted); }
+.summary__row dd { margin: 0; font-weight: 600; text-align: right; }
+.summary__row--total {
+  margin-top: .25rem;
+  padding-top: .875rem;
+  border-top: 1px dashed var(--pay-border);
+  font-size: 1.125rem;
+}
+.summary__row--total dd { color: var(--pay-primary); }
+
+/* Method picker */
+.pay-methods { border: 0; margin: 0 0 1rem; padding: 0; display: grid; gap: .75rem; min-width: 0; }
+.pay-methods__legend { padding: 0; margin-bottom: .75rem; font-weight: 600; }
+
+.pay-method {
+  display: flex;
+  align-items: flex-start;
+  gap: .875rem;
+  padding: 1rem;
+  border: 2px solid var(--pay-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.pay-method:hover {
+  border-color: color-mix(in srgb, var(--pay-primary) 50%, var(--pay-border));
+}
+.pay-method--selected {
+  border-color: var(--pay-primary);
+  background: color-mix(in srgb, var(--pay-primary) 8%, var(--pay-surface));
+}
+.pay-method:focus-within {
+  outline: 3px solid color-mix(in srgb, var(--pay-primary) 40%, transparent);
+  outline-offset: 2px;
+}
+.pay-method input {
+  accent-color: var(--pay-primary);
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: .2rem;
+  flex-shrink: 0;
+}
+.pay-method__body { display: grid; gap: .2rem; }
+.pay-method__title { font-weight: 600; }
+.pay-method__desc { font-size: .875rem; color: var(--pay-muted); line-height: 1.45; }
+
+/* Messages */
+.pay-notice {
+  margin: 0 0 1rem;
+  padding: .75rem 1rem;
+  font-size: .875rem;
+  border-radius: 10px;
+  background: var(--pay-surface-alt);
+  border-left: 4px solid var(--pay-warning);
+}
+.pay-error {
+  margin: 0 0 1rem;
+  padding: .75rem 1rem;
+  font-size: .875rem;
+  border-radius: 10px;
+  color: var(--pay-danger);
+  background: color-mix(in srgb, var(--pay-danger) 10%, transparent);
+}
+
+/* Actions */
+.pay-submit {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .625rem;
+  padding: .875rem 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--pay-primary);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter .15s ease, transform .05s ease;
+}
+.pay-submit:hover:not(:disabled) { filter: brightness(1.08); }
+.pay-submit:active:not(:disabled) { transform: translateY(1px); }
+.pay-submit:disabled { opacity: .65; cursor: not-allowed; }
+.pay-submit__spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgb(255 255 255 / .4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: pay-spin .8s linear infinite;
+}
+
+.pay-link {
+  display: inline-block;
+  padding: .625rem 1.25rem;
+  border-radius: 10px;
+  background: var(--pay-primary);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pay-link:hover { filter: brightness(1.08); }
+
+.state-icon { font-size: 2.5rem; line-height: 1; }
+
+@keyframes pay-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 480px) {
+  .checkout { margin: 1rem auto; }
+  .checkout-card { padding: 1.125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pay-method, .pay-submit { transition: none; }
+  .pay-submit__spinner { animation-duration: 2s; }
+}
