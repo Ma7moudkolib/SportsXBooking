@@ -15,14 +15,14 @@ namespace Application.Services
         private readonly IRepositoryManager _repositoryManager;
         private readonly IMapper _mapper;
         private readonly ICurrentUserService _currentUser;
-        public BookingService(IRepositoryManager repositoryManager,ICurrentUserService currentUser ,IMapper mapper)
+        public BookingService(IRepositoryManager repositoryManager, ICurrentUserService currentUser, IMapper mapper)
         {
             _mapper = mapper;
             _repositoryManager = repositoryManager;
             _currentUser = currentUser;
         }
 
-        public async Task<ServiceResponse> CancelBookingAsync(int id,bool trackChanges)
+        public async Task<ServiceResponse> CancelBookingAsync(int id, bool trackChanges)
         {
             var booking = await _repositoryManager.Booking.GetBookingByIdAsync(id, trackChanges);
 
@@ -67,19 +67,53 @@ namespace Application.Services
 
         public async Task<IEnumerable<BookingResponse>> GetAllBookingAsync(bool trackChanges)
         {
-           var bookings = await _repositoryManager.Booking.GetAllBookingAsync(trackChanges);
-           var bookingsDto = _mapper.Map<IEnumerable<BookingResponse>>(bookings);
-           return bookingsDto;
+            var bookings = await _repositoryManager.Booking.GetAllBookingAsync(trackChanges);
+            var bookingList = new List<BookingResponse>();
+            foreach (var booking in bookings)
+            {
+                var bookingDto = new BookingResponse
+                {
+                    BookingId = booking.BookingId,
+                    PlayerId = booking.PlayerId,
+                    PlaygroundId = booking.PlaygroundId,
+                    BookingDate = booking.BookingDate,
+                    StartTime = booking.StartTime,
+                    EndTime = booking.EndTime,
+                    TotalPrice = booking.TotalPrice,
+                    Status = booking.Status,
+                    ExpiresAt = booking.ExpiresAt,
+                    CreatedAt = booking.CreatedAt,
+                    PlaygroundName = booking.Playground?.Name,
+                    PlaygroundImageUrl = booking.Playground?.ImageUrl
+                };
+                bookingList.Add(bookingDto);
+            }
+
+            return bookingList;
         }
 
         public async Task<BookingResponse> GetBookingByIdAsync(int bookingId, bool trackChanges)
         {
-           var booking = await _repositoryManager.Booking.GetBookingByIdAsync(bookingId, trackChanges);
-           if(booking is null)
-               throw new NotFoundException($"Booking with id: {bookingId} not found");
+            var booking = await _repositoryManager.Booking.GetBookingByIdAsync(bookingId, trackChanges);
+            if (booking is null)
+                throw new NotFoundException($"Booking with id: {bookingId} not found");
 
-           var bookingDto = _mapper.Map<BookingResponse>(booking);
-           return bookingDto;
+            var bookingDto = new BookingResponse
+            {
+                BookingId = booking.BookingId,
+                PlayerId = booking.PlayerId,
+                PlaygroundId = booking.PlaygroundId,
+                BookingDate = booking.BookingDate,
+                StartTime = booking.StartTime,
+                EndTime = booking.EndTime,
+                TotalPrice = booking.TotalPrice,
+                Status = booking.Status,
+                ExpiresAt = booking.ExpiresAt,
+                CreatedAt = booking.CreatedAt,
+                PlaygroundName = booking.Playground?.Name,
+                PlaygroundImageUrl = booking.Playground?.ImageUrl
+            };
+            return bookingDto;
         }
 
         public async Task<IEnumerable<OwnerBookingResponse>> GetBookings(bool trackChanges)
@@ -90,10 +124,10 @@ namespace Application.Services
             foreach (var booking in bookings)
             {
                 var playerSummary = new PlayerSummaryResponse(booking.Player.Id, booking.Player.UserName!, booking.Player.PhoneNumber);
-                
+
                 var bookingDto = new OwnerBookingResponse
                 (
-                    BookingId : booking.BookingId,
+                    BookingId: booking.BookingId,
                     PlaygroundId: booking.PlaygroundId,
                     PlaygroundName: booking.Playground.Name,
                     Player: playerSummary,
@@ -136,9 +170,9 @@ namespace Application.Services
 
         public async Task<IEnumerable<BookingResponse>> GetBookingsByPlayer()
         {
-           var playerId = _currentUser.GetRequiredUserId();
+            var playerId = _currentUser.GetRequiredUserId();
             var bookings = await _repositoryManager.Booking.GetBookingsByPlayerId(playerId);
-            if(bookings is null)
+            if (bookings is null)
                 throw new NotFoundException($"No bookings found for player with id: {playerId}");
             var bookingList = new List<BookingResponse>();
             foreach (var booking in bookings)
