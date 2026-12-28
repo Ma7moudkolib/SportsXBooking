@@ -12,7 +12,7 @@ using Presentation.Extensions;
 var builder = WebApplication.CreateBuilder(args);
 
 // add identity services
-builder.Services.AddIdentity<User, IdentityRole<int>>()
+builder.Services.AddIdentity<User, IdentityRole>()
   .AddEntityFrameworkStores<RepositoryContext>()
   .AddDefaultTokenProviders();
 
