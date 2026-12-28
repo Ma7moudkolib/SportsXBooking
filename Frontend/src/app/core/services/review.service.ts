@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, tap } from 'rxjs';
-import { Review } from '../../models/types';
+import { Review } from "../../models/Review";
 import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -11,7 +11,7 @@ export class ReviewService {
   private readonly cache = signal<Review[]>([]);
 
   getForPlayground(playgroundId: string): Observable<Review[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/playground/${playgroundId}`).pipe(
+    return this.http.get<any[]>(`${this.apiUrl}/playgrounds/${playgroundId}`).pipe(
       map((reviews) => reviews.map((r) => ({
         id: String(r.reviewId ?? ''),
         playgroundId: String(r.playgroundId),
