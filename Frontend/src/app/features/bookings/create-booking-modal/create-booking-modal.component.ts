@@ -1,9 +1,9 @@
-import { Component, Input, Output, EventEmitter, inject, signal, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject, signal, OnInit} from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { Playground } from '../../../models/types';
+import { Playground } from "../../../models/playground/Playground";
 import { BookingService } from '../../../core/services/booking.service';
-import { AuthService } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-create-booking-modal',
@@ -17,8 +17,8 @@ export class CreateBookingModalComponent implements OnInit {
 
   private fb             = inject(FormBuilder);
   private bookingService = inject(BookingService);
-  private authService    = inject(AuthService);
   private toast          = inject(ToastService);
+  private router = inject(Router);
 
   form!: FormGroup;
   loading = signal(false);
@@ -42,31 +42,31 @@ export class CreateBookingModalComponent implements OnInit {
 
   submit() {
     this.form.markAllAsTouched();
-    if (this.form.invalid) return;
+  if (this.form.invalid) return;
 
-    this.loading.set(true);
-    const { date, startTime, hours } = this.form.value;
-    const start = new Date(`${date}T${startTime}:00`);
-    const end   = new Date(start.getTime() + hours * 3600 * 1000);
+  this.loading.set(true);
+  this.error.set(null);
+  const { date, startTime, hours } = this.form.value;
+  const start = new Date(`${date}T${startTime}:00`);
+  const end   = new Date(start.getTime() + hours * 3600 * 1000);
 
-    this.bookingService.create({
-      playgroundId:    this.playground.id,
-      userId:          this.authService.currentUser()!.id,
-      startTime:       start.toISOString(),
-      endTime:         end.toISOString(),
-      totalPrice:      hours * this.playground.pricePerHour,
-      playgroundName:  this.playground.name,
-    }).subscribe({
-      next: () => {
-        this.loading.set(false);
-        this.toast.show('Booking created successfully! ', 'success');
-        this.close.emit();
-      },
-      error: () => {
-        this.loading.set(false);
-        this.error.set('Failed to create booking. Please try again.');
-      }
-    });
+  this.bookingService.create({
+    playgroundId: this.playground.id,
+    startTime:    start.toISOString(),
+    endTime:      end.toDateString(),
+  }).subscribe({
+    next: booking => {
+      this.loading.set(false);
+      this.toast.show('Booking created. Complete your payment to confirm it.', 'success');
+      this.close.emit();
+      this.router.navigate(['/bookings', booking.id, 'checkout']);
+    },
+    error: err => {
+      this.loading.set(false);
+      this.error.set(err.error?.detail ?? err.error?.message
+        ?? 'Failed to create booking. Please try again.');
+    }
+  });
   }
 
   onClose(event: MouseEvent) {

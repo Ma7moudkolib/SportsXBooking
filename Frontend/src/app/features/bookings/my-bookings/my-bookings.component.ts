@@ -3,7 +3,8 @@ import { BookingService } from '../../../core/services/booking.service';
 import { PaymentService } from '../../../core/services/payment.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
-import { Booking, Payment } from '../../../models/types';
+import { Payment } from "../../../models/payment/Payment";
+import { Booking } from "../../../models/booking/Booking";
 import { RouterLink } from '@angular/router';
 import { SpinnerComponent } from '../../../shared/spinner/spinner.component';
 
@@ -34,8 +35,8 @@ export class MyBookingsComponent implements OnInit {
   });
 
   ngOnInit() {
-    const userId = this.auth.currentUser()?.id ?? 'u1';
-    this.bookingService.getForUser(userId).subscribe(bks => {
+   // const userId = this.auth.currentUser()?.id ?? 'u1';
+    this.bookingService.getForUser().subscribe(bks => {
       this.bookings.set(bks);
       this.loading.set(false);
     });
@@ -47,7 +48,7 @@ export class MyBookingsComponent implements OnInit {
       next: () => {
         this.cancelling.set(null);
         const userId = this.auth.currentUser()?.id ?? 'u1';
-        this.bookingService.getForUser(userId).subscribe(bks => this.bookings.set(bks));
+        this.bookingService.getForUser().subscribe(bks => this.bookings.set(bks));
         this.toast.show('Booking cancelled successfully.', 'success');
       },
       error: () => {
