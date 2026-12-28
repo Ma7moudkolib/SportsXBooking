@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Playground } from '../../models/types';
+import { Playground } from "../../models/playground/Playground";
 import { ReviewService } from '../../core/services/review.service';
 import { inject } from '@angular/core';
 

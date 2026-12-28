@@ -1,7 +1,7 @@
 import { Component, inject, signal, computed, OnInit } from '@angular/core';
 import { PlaygroundService } from '../../../core/services/playground.service';
 import { PlaygroundCardComponent } from '../../../shared/playground-card/playground-card.component';
-import { Playground } from '../../../models/types';
+import { Playground } from "../../../models/playground/Playground";
 import { FormsModule, NgModel } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
 import { RouterLink } from '@angular/router';

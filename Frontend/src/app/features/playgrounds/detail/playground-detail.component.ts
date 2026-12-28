@@ -3,7 +3,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PlaygroundService } from '../../../core/services/playground.service';
 import { ReviewService } from '../../../core/services/review.service';
 import { AuthService } from '../../../core/services/auth.service';
-import { Playground, Review } from '../../../models/types';
+import { Review } from "../../../models/Review";
+import { Playground } from "../../../models/playground/Playground";
 import { CreateBookingModalComponent } from '../../bookings/create-booking-modal/create-booking-modal.component';
 import { SpinnerComponent } from '../../../shared/spinner/spinner.component';
 

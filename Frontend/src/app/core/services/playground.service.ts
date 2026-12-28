@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-import { CreatePlayground, Playground } from '../../models/types';
+import { Playground } from "../../models/playground/Playground";
+import { CreatePlayground } from "../../models/playground/CreatePlayground";
 import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -29,7 +30,7 @@ export class PlaygroundService {
   }
 
   getByOwner(ownerId: string): Observable<Playground[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/owner/${ownerId}`).pipe(map(list => list.map(this.mapPlayground)));
+    return this.http.get<any[]>(`${this.apiUrl}/owners/${ownerId}`).pipe(map(list => list.map(this.mapPlayground)));
   }
 
   create(data: Omit<CreatePlayground, 'id'>): Observable<any> {
@@ -44,18 +45,19 @@ export class PlaygroundService {
     formData.append('Image', data.imageFile);
   }
 
-  return this.http.post(`${this.apiUrl}/create`, formData);
+  return this.http.post(`${this.apiUrl}`, formData);
 }
 
   update(id: string, data: Partial<Playground>): Observable<any> {
     const payload = {
+      playgroundId : id,
       name: data.name,
       location: data.location,
       sportType: data.sport,
       pricePerHour: data.pricePerHour,
       imageUrl: data.imageUrl
     };
-    return this.http.put(`${this.apiUrl}/${id}`, payload);
+    return this.http.put(`${this.apiUrl}`, payload);
   }
 
    delete(id: string): Observable<any> {
